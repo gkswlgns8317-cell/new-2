@@ -1,7 +1,185 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!--  created with Free Online Sitemap Generator www.xml-sitemaps.com  -->
-<url>
-<loc>https://hugnics.com/</loc>
-<lastmod>2026-01-20T00:38:10+00:00</lastmod>
-</url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.hugnics.com/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/solution</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/solution" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/solution" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/solution</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/solution" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/solution" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/solution/fusion</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/solution/fusion" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/solution/fusion" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/solution/fusion</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/solution/fusion" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/solution/fusion" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/solution/ai</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/solution/ai" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/solution/ai" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/solution/ai</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/solution/ai" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/solution/ai" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/solution/data</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/solution/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/solution/data" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/solution/data</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/solution/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/solution/data" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/product</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/product" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/product" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/product</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/product" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/product" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/product/software</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/product/software" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/product/software" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/product/software</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/product/software" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/product/software" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/company</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/company" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/company" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/company</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/company" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/company" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/company/record</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/company/record" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/company/record" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/company/record</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/company/record" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/company/record" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/company/vision</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/company/vision" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/company/vision" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/company/vision</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/company/vision" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/company/vision" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/company/careers</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/company/careers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/company/careers" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/company/careers</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/company/careers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/company/careers" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/support</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/support" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/support" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/support</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/support" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/support" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/privacy</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/privacy" />
+  </url>
+  <url>
+    <loc>https://www.hugnics.com/en/privacy</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.hugnics.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugnics.com/en/privacy" />
+  </url>
 </urlset>

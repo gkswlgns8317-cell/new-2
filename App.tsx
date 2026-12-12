@@ -60,6 +60,13 @@ const AppContent: React.FC = () => {
     const tabName = activeTab ? tabNames[activeTab]?.[locale] : '';
     
     document.title = tabName ? `${tabName} | ${baseTitle.split(' | ')[0]}` : baseTitle;
+
+    // 검색엔진용 대표 주소. 기본 탭은 상위 주소(/solution 등)로 모음. sitemap.xml과 같은 규칙
+    const defaultTabs: Record<string, string> = { solution: 'radar', product: 'hardware', company: 'team', support: 'faq', privacy: 'kr' };
+    const tabPath = activeTab && activeTab !== defaultTabs[view] && view !== 'support' && view !== 'privacy' ? `/${activeTab}` : '';
+    const pagePath = view === 'home' ? '' : `/${view}${tabPath}`;
+    const canonicalPath = (locale === 'en' ? '/en' : '') + pagePath || '/';
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://www.hugnics.com${canonicalPath}`);
   }, [view, activeTab, locale]);
 
   // 초기 로드 및 뒤로가기 감지

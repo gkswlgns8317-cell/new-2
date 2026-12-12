@@ -74,6 +74,7 @@ npm run dev      # http://localhost:3000
 npm run build    # 배포 전 빌드 확인
 ```
 
-## 알려진 문제
+## 검색엔진 (SEO)
 
-- `public/sitemap.xml`에 홈 주소 하나만 있음
+- `public/sitemap.xml`에 한국어, 영어 페이지 주소가 모두 있음. 페이지나 탭을 새로 만들면 여기에도 추가
+- 기본 탭(/solution/radar 등)은 상위 주소(/solution)로 모음. 대표 주소(canonical)는 `App.tsx`에서 같은 규칙으로 바꿈
