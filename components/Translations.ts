@@ -21,7 +21,8 @@ export const TRANSLATIONS = {
     hero: {
       title: '지켜드리고 싶지만,\n훔쳐볼 순 없으니까.',
       desc: '허그허그는 카메라 없이 레이더와 와이파이 신호로 욕실 낙상을 알아챕니다. 부모님이 가장 사적인 공간에서도 존엄을 지킬 수 있도록요.',
-      caption: '설치 예시 이미지. 센서는 영상을 찍지 않고 움직임만 읽습니다.',
+      caption: '허그허그 설치 예시 이미지. 영상을 찍지 않고 움직임만 읽습니다.',
+      alt: '욕실 콘센트에 꽂힌 허그허그 옆에서 어르신이 손을 씻는 모습',
     },
     features: {
       title: '사생활은 지키고,\n낙상은 놓치지 않습니다.',
@@ -44,11 +45,6 @@ export const TRANSLATIONS = {
       s2_d: '기기 안의 AI가 두 신호를 함께 보고, 넘어짐과 앉기, 눕기 같은 일상 동작을 구분합니다.',
       s3_t: '알림',
       s3_d: '낙상으로 판단되면 보호자 카카오톡으로 바로 알립니다. 별일 없는 주에도 일주일에 한 번 안심 리포트를 보냅니다.',
-    },
-    field: {
-      title: '현장에 직접 찾아갑니다',
-      desc: '설치할 집과 시설을 직접 방문해 욕실 구조와 위험한 동선을 먼저 확인합니다. 기기는 그다음에 놓습니다.',
-      caption: '현장 미팅',
     },
     cta: {
       title: '보이지 않는 곳에서,\n더 따뜻하게.',
@@ -79,7 +75,8 @@ export const TRANSLATIONS = {
     hero: {
       title: 'Watching over them,\nwithout watching them.',
       desc: 'HUGHUG notices bathroom falls using radar and Wi-Fi signals, with no camera, so older adults keep their dignity even in the most private rooms.',
-      caption: 'Illustration of an installation. The sensor reads movement, never images.',
+      caption: 'HUGHUG installation example. It reads movement only, never images.',
+      alt: 'An older woman washing her hands beside HUGHUG plugged into a bathroom outlet',
     },
     features: {
       title: 'Privacy kept.\nFalls caught.',
@@ -102,11 +99,6 @@ export const TRANSLATIONS = {
       s2_d: 'On-device AI looks at both signals together and tells a fall apart from sitting, lying down and other daily motions.',
       s3_t: 'Alert',
       s3_d: 'When a fall is confirmed, the guardian gets a KakaoTalk alert right away. On quiet weeks, a weekly check-in report is sent too.',
-    },
-    field: {
-      title: 'We go to the field',
-      desc: 'We visit each home and facility first to check the bathroom layout and risky paths. The device comes after that.',
-      caption: 'On-site meeting',
     },
     cta: {
       title: 'Invisible safety,\nwarm care.',

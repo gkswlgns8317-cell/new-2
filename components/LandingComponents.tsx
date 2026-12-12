@@ -197,19 +197,19 @@ export const Hero: React.FC<{ onOpenContact: () => void; onNavigate: NavigateFn 
       </Container>
 
       <Container className="mt-12 md:mt-16">
-        <figure className="relative overflow-hidden rounded-[28px] bg-mist">
+        <figure className="relative">
           <picture>
-            <source srcSet="/images/radar-bathroom.webp" type="image/webp" />
+            <source srcSet="/images/bathroom-install.webp" type="image/webp" />
             <img
-              src="/images/radar-bathroom.jpg"
-              alt={t.hero.caption}
-              width={2000}
-              height={977}
+              src="/images/bathroom-install.jpg"
+              alt={t.hero.alt}
+              width={1904}
+              height={1238}
               fetchPriority="high"
-              className="aspect-[4/3] w-full object-cover object-[72%_50%] sm:aspect-[16/9] lg:aspect-[2.05/1]"
+              className="aspect-[4/3] w-full rounded-[28px] bg-mist object-cover object-center sm:aspect-[16/9] lg:aspect-[2.05/1]"
             />
           </picture>
-          <figcaption className="absolute bottom-4 left-4 right-4 max-w-md rounded-2xl bg-white/90 px-4 py-3 text-[14px] leading-relaxed text-body backdrop-blur sm:bottom-6 sm:left-6 sm:right-auto">
+          <figcaption className="mt-3 text-[13px] text-muted sm:absolute sm:bottom-6 sm:left-6 sm:mt-0 sm:max-w-md sm:rounded-2xl sm:bg-white/90 sm:px-4 sm:py-3 sm:text-[14px] sm:leading-relaxed sm:text-body sm:backdrop-blur">
             {t.hero.caption}
           </figcaption>
         </figure>
@@ -278,32 +278,6 @@ export const HowItWorks = memo(() => {
             </li>
           ))}
         </ol>
-      </Container>
-    </section>
-  );
-});
-
-// --- 현장 ---
-export const Field = memo(() => {
-  const { t } = useTranslation();
-  return (
-    <section className="py-24 md:py-32">
-      <Container className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-        <figure>
-          <img
-            src="/images/field-meeting.webp"
-            alt={t.field.caption}
-            width={1024}
-            height={768}
-            loading="lazy"
-            className="aspect-[4/3] w-full rounded-[24px] object-cover"
-          />
-          <figcaption className="mt-3 text-[13px] text-muted">{t.field.caption}</figcaption>
-        </figure>
-        <div>
-          <h2 className="text-[2rem] font-extrabold md:text-[2.5rem]" style={{ letterSpacing: '-0.035em' }}>{t.field.title}</h2>
-          <p className="mt-5 max-w-md text-[17px] text-body md:text-[18px]">{t.field.desc}</p>
-        </div>
       </Container>
     </section>
   );

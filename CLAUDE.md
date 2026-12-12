@@ -31,7 +31,7 @@
 | `index.css` | Tailwind 불러오기, Pretendard 글꼴, **디자인 토큰(색, 글꼴)**, 전역 스타일, 첫 화면 애니메이션 |
 | `App.tsx` | 페이지 전환(라우팅), 브라우저 탭 제목, 문의 구글폼 링크, 메인 화면 섹션 순서 |
 | `components/ui.tsx` | 공통 부품: `Container`(가로 폭), `Button`, `PageHeader`(하위 페이지 제목), `Tabs` |
-| `components/LandingComponents.tsx` | 메인 화면: `Navbar`, `Hero`, `Features`, `HowItWorks`, `Field`, `ClosingCta`, `Footer`(대표, 연락처, 사업자등록번호) |
+| `components/LandingComponents.tsx` | 메인 화면: `Navbar`, `Hero`, `Features`, `HowItWorks`, `Recognition`(수상과 선정), `ClosingCta`, `Footer`(대표, 연락처, 사업자등록번호) |
 | `components/SubPages.tsx` | 하위 페이지: `SolutionPage`, `ProductPage`, `CompanyPage`, `SupportPage`, `PrivacyPage` |
 | `components/Records.tsx` | 특허, 선정, 수상 목록 (메인 화면 "수상과 선정"과 회사 페이지 "특허와 수상" 탭이 같이 씀). 기관 로고는 `public/images/orgs/` |
 | `components/Translations.ts` | 메뉴와 메인 화면의 한국어/영어 문구 (`ko`, `en`). 하위 페이지 문구는 `SubPages.tsx` 안에 `en ? '영어' : '한국어'` 형태로 있음 |

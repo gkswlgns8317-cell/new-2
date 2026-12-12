@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Navbar, Hero, Features, HowItWorks, Field, Recognition, ClosingCta, Footer } from './components/LandingComponents';
+import { Navbar, Hero, Features, HowItWorks, Recognition, ClosingCta, Footer } from './components/LandingComponents';
 import { SolutionPage, ProductPage, CompanyPage, SupportPage, PrivacyPage } from './components/SubPages';
 import { LanguageProvider, useTranslation } from './components/LanguageContext';
 
@@ -116,7 +116,6 @@ const AppContent: React.FC = () => {
           <Hero onOpenContact={openB2BContactForm} onNavigate={handleNavigate} />
           <Features />
           <HowItWorks />
-          <Field />
           <Recognition onNavigate={handleNavigate} />
           <ClosingCta onOpenContact={openB2BContactForm} />
         </>

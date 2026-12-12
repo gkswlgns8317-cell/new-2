@@ -75,7 +75,7 @@ export const SolutionPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }
                   className="aspect-[4/3] w-full rounded-[24px] object-cover object-[75%_50%]"
                 />
               </picture>
-              <figcaption className="mt-3 text-[13px] text-muted">{en ? 'Illustration of an installation' : '설치 예시 이미지'}</figcaption>
+              <figcaption className="mt-3 text-[13px] text-muted">{en ? 'Illustration of radar sensing' : '레이더 감지 예시 이미지'}</figcaption>
             </figure>
           </div>
         )}
