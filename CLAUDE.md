@@ -26,21 +26,34 @@
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | `<head>` 메타 태그(SEO, OG 이미지), 구글 애널리틱스(G-RHJN3B0EVM), Tailwind CDN, lucide-react importmap |
-| `App.tsx` | 페이지 전환(라우팅), 브라우저 탭 제목, 문의 구글폼 링크 |
-| `components/LandingComponents.tsx` | 메인 화면: `Navbar`, `Hero`, `Features`, `Footer`(대표, 연락처, 사업자등록번호) |
+| `index.html` | `<head>` 메타 태그(SEO, 공유 미리보기 이미지, 파비콘), 구글 애널리틱스(G-RHJN3B0EVM) |
+| `index.css` | Tailwind 불러오기, Pretendard 글꼴, **디자인 토큰(색, 글꼴)**, 전역 스타일, 첫 화면 애니메이션 |
+| `App.tsx` | 페이지 전환(라우팅), 브라우저 탭 제목, 문의 구글폼 링크, 메인 화면 섹션 순서 |
+| `components/ui.tsx` | 공통 부품: `Container`(가로 폭), `Button`, `PageHeader`(하위 페이지 제목), `Tabs` |
+| `components/LandingComponents.tsx` | 메인 화면: `Navbar`, `Hero`, `Features`, `HowItWorks`, `Field`, `ClosingCta`, `Footer`(대표, 연락처, 사업자등록번호) |
 | `components/SubPages.tsx` | 하위 페이지: `SolutionPage`, `ProductPage`, `CompanyPage`, `SupportPage`, `PrivacyPage` |
-| `components/Translations.ts` | 메인 화면 한국어/영어 문구 (`ko`, `en`) |
+| `components/Translations.ts` | 메뉴와 메인 화면의 한국어/영어 문구 (`ko`, `en`). 하위 페이지 문구는 `SubPages.tsx` 안에 `en ? '영어' : '한국어'` 형태로 있음 |
 | `components/LanguageContext.tsx` | 언어 전환 (`/en/...` 경로면 영어) |
-| `index.css` | 전역 스타일 |
 | `vercel.json` | 모든 주소를 `index.html`로 넘겨서 `/company` 같은 하위 주소도 바로 열리게 함 |
-| `public/` | 이미지, `robots.txt`, `sitemap.xml` (빌드 시 그대로 복사됨) |
+| `public/images/` | 사이트에서 쓰는 이미지 (webp로 압축한 것). 새 이미지도 여기에 압축해서 넣기 |
+| `public/` | 파비콘, 공유 미리보기 이미지(`og-image.jpg`), `robots.txt`, `sitemap.xml` |
 
 ### 쓰이지 않는 파일 (수정해도 사이트에 반영 안 됨)
 
-`components/Hero.tsx`, `Footer.tsx`, `Features.tsx`, `Navbar.tsx`, `Company.tsx`, `CompanyPage.tsx`, `Contact.tsx`, `DetailModal.tsx`, `Product.tsx`, `ProductPage.tsx`, `Solution.tsx`, `SolutionPage.tsx`, `SupportPage.tsx`, `PrivacyPage.tsx`, `utils/images.ts`
+`components/Hero.tsx`, `Footer.tsx`, `Features.tsx`, `Navbar.tsx`, `Company.tsx`, `CompanyPage.tsx`, `Contact.tsx`, `DetailModal.tsx`, `Product.tsx`, `ProductPage.tsx`, `Solution.tsx`, `SolutionPage.tsx`, `SupportPage.tsx`, `PrivacyPage.tsx`, `utils/images.ts`, `public/` 바로 아래의 예전 이미지(`radar-bathroom.jpg.png`, `hero-meeting.jpg`, `hardware-*.png`)
 
 예전 버전의 잔재임. 같은 이름의 컴포넌트를 고칠 때 이 파일들을 고치지 않도록 주의.
+
+## 디자인 규칙
+
+- 색은 `index.css`의 `@theme`에 정의된 이름만 사용: `primary`(허그닉스 주황 #C2410C, 로고 색), `primary-dark`, `primary-soft`, `ink`(제목, 어두운 영역), `body`(본문), `muted`(보조 문구), `line`(구분선), `mist`(밝은 회색 배경)
+- 글꼴은 Pretendard 하나만 사용. 제목은 굵게(extrabold), 자간을 좁게
+- 가로 폭은 `Container`로 맞추기 (최대 1200px)
+- 버튼은 `ui.tsx`의 `Button`을 쓰기. 버튼 문구는 누르면 일어나는 일을 그대로 쓰기 (예: "도입 문의하기")
+- 영문 대문자 라벨, 화살표(→) 붙인 버튼, 의미 없는 01/02 번호 매기기는 쓰지 않기. 번호는 실제 순서가 있는 과정(작동 방식 등)에만
+- 움직이는 효과는 첫 화면 제목이 올라오는 것 하나만. 카드마다 hover 효과를 넣지 않기
+- 모바일(폭 390px)에서도 확인하기
+- Tailwind와 아이콘(lucide-react)은 npm으로 설치되어 빌드에 포함됨. CDN 스크립트를 다시 넣지 않기
 
 ## 페이지 경로
 

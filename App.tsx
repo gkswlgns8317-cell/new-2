@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Navbar, Hero, Features, Footer } from './components/LandingComponents';
+import { Navbar, Hero, Features, HowItWorks, Field, ClosingCta, Footer } from './components/LandingComponents';
 import { SolutionPage, ProductPage, CompanyPage, SupportPage, PrivacyPage } from './components/SubPages';
 import { LanguageProvider, useTranslation } from './components/LanguageContext';
 
 const AppContent: React.FC = () => {
-  const { locale, t } = useTranslation();
+  const { locale } = useTranslation();
   const [view, setView] = useState<string>('home');
   const [activeTab, setActiveTab] = useState<string>('');
 
@@ -46,11 +46,11 @@ const AppContent: React.FC = () => {
       team: { ko: '팀 소개', en: 'Team' },
       vision: { ko: '비전', en: 'Vision' },
       careers: { ko: '인재 영입', en: 'Careers' },
-      radar: { ko: 'Radar Tech', en: 'Radar Tech' },
-      ai: { ko: 'Edge AI', en: 'Edge AI' },
-      data: { ko: 'Data Insight', en: 'Data Insight' },
-      hardware: { ko: 'Hardware', en: 'Hardware' },
-      software: { ko: 'Software', en: 'Software' },
+      radar: { ko: 'mmWave 레이더', en: 'mmWave Radar' },
+      ai: { ko: '온디바이스 AI', en: 'On-device AI' },
+      data: { ko: '낙상 위험 예측', en: 'Fall Risk Prediction' },
+      hardware: { ko: '센서', en: 'Sensor' },
+      software: { ko: '앱과 대시보드', en: 'App and Dashboard' },
       faq: { ko: 'FAQ', en: 'FAQ' }
     };
 
@@ -106,24 +106,16 @@ const AppContent: React.FC = () => {
         <>
           <Hero onOpenContact={openB2BContactForm} onNavigate={handleNavigate} />
           <Features />
-          <div className="bg-gray-50 py-24 px-6 text-center">
-            <h2 className="text-4xl font-black mb-6 text-secondary tracking-tight">
-              {locale === 'en' ? "Invisible Safety, Warm Care." : "보이지 않는 곳에서, 더 따뜻하게."}
-            </h2>
-            <p className="text-xl text-gray-500 mb-12 max-w-xl mx-auto font-bold">
-              {locale === 'en' ? "Hugnics researches technology that protects human dignity." : "허그닉스는 존엄을 지키는 기술을 연구합니다."}
-            </p>
-            <button onClick={openB2BContactForm} className="bg-primary text-white px-12 py-4 rounded-2xl font-black text-lg shadow-xl shadow-primary/20 hover:bg-orange-700 transition-all">
-              {t.common.inquiry}
-            </button>
-          </div>
+          <HowItWorks />
+          <Field />
+          <ClosingCta onOpenContact={openB2BContactForm} />
         </>
       );
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-sans selection:bg-primary selection:text-white">
+    <div className="flex min-h-screen flex-col">
       <Navbar onOpenContact={openB2BContactForm} onNavigate={handleNavigate} />
       <main className="flex-grow">{renderContent()}</main>
       <Footer onNavigate={handleNavigate} />

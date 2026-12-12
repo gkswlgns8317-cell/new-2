@@ -1,74 +1,121 @@
+// 메인 화면과 메뉴에 들어가는 문구. 한국어(ko)와 영어(en)를 항상 같이 고칩니다.
 export const TRANSLATIONS = {
   ko: {
     locale: 'ko',
     langName: 'KOR',
     common: {
-      contact: 'B2B 도입 문의',
-      preview: '체험 미리보기',
-      inquiry: '문의하기',
-      more: '더 보기',
-      development: '개발 진행중',
-      hiring: '채용 중'
+      contact: '도입 문의',
+      inquiry: '도입 문의하기',
+      trial: '무료 체험단 신청하기',
+      explore: '기술 살펴보기',
+      hiring: '채용 중',
+      menu: '메뉴',
+      language: '언어 바꾸기',
     },
     nav: {
-      solution: 'SOLUTION',
-      product: 'PRODUCT',
-      company: 'COMPANY',
-      support: 'SUPPORT'
+      solution: '솔루션',
+      product: '제품',
+      company: '회사',
+      support: '고객지원',
     },
     hero: {
-      badge: 'HUGNICS INVISIBLE CARE',
       title: '지켜드리고 싶지만,\n훔쳐볼 순 없으니까.',
-      desc: '카메라 없는 mmWave 레이더 기술로 부모님의 존엄을 지킵니다.\n허그닉스가 가장 위험한 곳을 가장 따뜻하게 돌봅니다.'
+      desc: '허그닉스는 카메라 대신 mmWave 레이더로 낙상을 감지합니다. 부모님이 가장 사적인 공간에서도 존엄을 지킬 수 있도록요.',
+      caption: '설치 예시 이미지. 센서는 영상을 찍지 않고 움직임만 읽습니다.',
     },
     features: {
-      title: '왜 허그닉스가 \n돌봄의 새로운 표준인가요?',
-      subtitle: '기술이 보이지 않을 때 돌봄은 비로소 완성됩니다.',
-      f1_t: '프라이버시 보호',
-      f1_d: '렌즈 없는 레이더 센싱으로 욕실, 안방 어디든 사생활 침해 걱정 없이 안심하고 설치하세요.',
+      title: '사생활은 지키고,\n낙상은 놓치지 않습니다.',
+      subtitle: '카메라를 둘 수 없던 욕실과 침실에서도 쓸 수 있게 만들었습니다.',
+      f1_t: '카메라 없음',
+      f1_d: '렌즈가 없어 영상이 남지 않습니다. 욕실과 안방에도 부담 없이 설치할 수 있습니다.',
       f2_t: '정교한 낙상 감지',
       f2_d: '레이더 신호를 읽는 자체 AI가 일상 움직임과 낙상을 구분해, 검출률 99%로 낙상을 잡아냅니다.',
-      f3_t: '24/7 전천후 작동',
-      f3_d: '완전한 어둠, 습기 가득한 환경에서도 레이더는 멈추지 않고 소중한 분의 안위를 살핍니다.',
-      f4_t: '보호자 즉각 알림',
-      f4_d: '사고 감지 시 보호자의 스마트폰으로 위급 상황을 즉각 전달하여 골든타임을 완벽히 지킵니다.'
-    }
+      f3_t: '어둠과 수증기에도',
+      f3_d: '불이 꺼진 밤에도, 수증기가 가득한 욕실에서도 레이더는 똑같이 작동합니다.',
+      f4_t: '보호자 알림',
+      f4_d: '낙상으로 판단되면 등록된 보호자의 스마트폰으로 바로 알림이 갑니다.',
+      note: '검출률은 실험실 환경에서 재현한 낙상을 기준으로 측정했습니다.',
+    },
+    how: {
+      title: '이렇게 지켜봅니다',
+      s1_t: '감지',
+      s1_d: '콘센트에 꽂은 센서가 60GHz 레이더 전파로 사람의 움직임만 읽습니다.',
+      s2_t: '판단',
+      s2_d: '기기 안의 AI가 넘어짐과 앉기, 눕기 같은 일상 동작을 구분합니다.',
+      s3_t: '알림',
+      s3_d: '낙상으로 판단되면 가족과 돌봄 담당자에게 바로 알립니다.',
+    },
+    field: {
+      title: '현장에 직접 찾아갑니다',
+      desc: '설치할 집과 시설을 직접 방문해 욕실 구조와 위험한 동선을 먼저 확인합니다. 기기는 그다음에 놓습니다.',
+      caption: '현장 미팅',
+    },
+    cta: {
+      title: '보이지 않는 곳에서,\n더 따뜻하게.',
+      desc: '허그닉스는 존엄을 지키는 기술을 연구합니다. 기관 도입과 실증 협력은 언제든 문의해 주세요.',
+    },
+    footer: {
+      tagline: '허그닉스는 존엄을 지키는 기술을 연구하고, 돌봄의 빈틈을 채웁니다.',
+    },
   },
   en: {
     locale: 'en',
     langName: 'ENG',
     common: {
-      contact: 'Contact B2B',
-      preview: 'Live Demo',
-      inquiry: 'Inquiry',
-      more: 'Learn More',
-      development: 'In Development',
-      hiring: 'Hiring'
+      contact: 'Contact us',
+      inquiry: 'Talk to our team',
+      trial: 'Join the free trial',
+      explore: 'See the technology',
+      hiring: 'Hiring',
+      menu: 'Menu',
+      language: 'Change language',
     },
     nav: {
-      solution: 'SOLUTION',
-      product: 'PRODUCT',
-      company: 'COMPANY',
-      support: 'SUPPORT'
+      solution: 'Solution',
+      product: 'Product',
+      company: 'Company',
+      support: 'Support',
     },
     hero: {
-      badge: 'HUGNICS INVISIBLE CARE',
-      title: 'Watching Over Them,\nWithout Watching Them.',
-      desc: 'Protecting the dignity of seniors with lens-free mmWave radar technology.\nHugnics cares for the most private spaces with the warmest technology.'
+      title: 'Watching over them,\nwithout watching them.',
+      desc: 'Hugnics detects falls with mmWave radar instead of cameras, so older adults keep their dignity even in the most private rooms.',
+      caption: 'Illustration of an installation. The sensor reads movement, never images.',
     },
     features: {
-      title: 'Why Hugnics is the \nNew Standard for Care?',
-      subtitle: 'Care is truly complete when technology remains invisible.',
-      f1_t: 'Privacy-First',
-      f1_d: 'Our camera-free radar sensing ensures safety in private spaces like bathrooms and bedrooms without any privacy concerns.',
-      f2_t: 'Precision Fall Detection',
+      title: 'Privacy kept.\nFalls caught.',
+      subtitle: 'Built for bathrooms and bedrooms, where cameras were never an option.',
+      f1_t: 'No camera',
+      f1_d: 'There is no lens, so no footage is ever recorded. Install it in bathrooms and bedrooms with peace of mind.',
+      f2_t: 'Precise fall detection',
       f2_d: 'Our in-house AI reads radar signals to tell falls apart from everyday movement, reaching a 99% fall detection rate.',
-      f3_t: '24/7 All-Weather',
-      f3_d: 'Our radar never stops monitoring, even in complete darkness or humid environments where cameras fail.',
-      f4_t: 'Instant Alerts',
-      f4_d: 'Immediate notifications are sent to guardians’ smartphones upon accident detection to protect the golden hour.'
-    }
-  }
+      f3_t: 'Works in the dark and steam',
+      f3_d: 'Radar works the same at night with the lights off and in a bathroom full of steam.',
+      f4_t: 'Guardian alerts',
+      f4_d: 'When a fall is detected, registered guardians get an alert on their phones right away.',
+      note: 'Detection rate measured on reenacted falls in a lab setting.',
+    },
+    how: {
+      title: 'How it works',
+      s1_t: 'Sense',
+      s1_d: 'A plug-in sensor reads human movement with 60GHz radar waves.',
+      s2_t: 'Decide',
+      s2_d: 'On-device AI tells a fall apart from sitting, lying down and other daily motions.',
+      s3_t: 'Alert',
+      s3_d: 'When a fall is confirmed, family and caregivers are notified right away.',
+    },
+    field: {
+      title: 'We go to the field',
+      desc: 'We visit each home and facility first to check the bathroom layout and risky paths. The device comes after that.',
+      caption: 'On-site meeting',
+    },
+    cta: {
+      title: 'Invisible safety,\nwarm care.',
+      desc: 'Hugnics builds technology that protects dignity. Reach out for facility adoption or pilot partnerships.',
+    },
+    footer: {
+      tagline: 'Hugnics builds technology that protects dignity and closes gaps in care.',
+    },
+  },
 };
 
 export type TranslationType = typeof TRANSLATIONS.ko;

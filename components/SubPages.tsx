@@ -1,554 +1,449 @@
 import React, { memo, useState } from 'react';
-import { Users, Target, Briefcase, Radio, Cpu, Activity, Wifi, Smartphone, CheckCircle, Shield, Lock, Globe, HelpCircle, MessageCircle, FileText, Download, ChevronDown, ChevronUp } from 'lucide-react';
+import { Radio, Cpu, Bell, Activity, Moon, Clock, Smartphone, LayoutDashboard, Check, Plus, Minus, MessageCircle, FileText } from 'lucide-react';
 import { useTranslation } from './LanguageContext';
+import { Container, PageHeader, Tabs, Button } from './ui';
 
-// --- Solution Page ---
-export const SolutionPage: React.FC<{ activeTab: string; onTabChange: (t: string) => void }> = memo(({ activeTab, onTabChange }) => {
-  const { t, locale } = useTranslation();
+type TabProps = { activeTab: string; onTabChange: (t: string) => void };
+
+const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <h2 className="text-[1.75rem] font-extrabold md:text-[2.25rem]" style={{ letterSpacing: '-0.03em' }}>{children}</h2>
+);
+
+const Lead: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <p className="mt-5 max-w-xl text-[17px] text-body">{children}</p>
+);
+
+const CheckList: React.FC<{ items: string[]; dark?: boolean }> = ({ items, dark }) => (
+  <ul className="mt-8 space-y-3">
+    {items.map((txt) => (
+      <li key={txt} className={`flex items-start gap-3 text-[16px] ${dark ? 'text-white/80' : 'text-body'}`}>
+        <Check size={18} strokeWidth={2.5} className="mt-[5px] shrink-0 text-primary" aria-hidden />
+        {txt}
+      </li>
+    ))}
+  </ul>
+);
+
+// --- 솔루션 ---
+export const SolutionPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }) => {
+  const { locale } = useTranslation();
+  const en = locale === 'en';
   return (
-    <div className="pt-32 pb-20 max-w-7xl mx-auto px-6 lg:px-12">
-      <div className="mb-10">
-        <span className="text-primary font-bold text-xs uppercase tracking-widest block mb-2">Solution</span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-secondary tracking-tight">The Technology.</h1>
-      </div>
-      
-      {/* Clean Tab Bar */}
-      <div className="flex gap-4 md:gap-8 border-b border-gray-100 mb-12 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {[
-          { id: 'radar', label: 'Radar', icon: <Radio size={14}/> },
-          { id: 'ai', label: 'Edge AI', icon: <Cpu size={14}/> },
-          { id: 'data', label: 'Data', icon: <Activity size={14}/> }
-        ].map(tab => (
-          <button 
-            key={tab.id} 
-            onClick={() => onTabChange(tab.id)} 
-            className={`flex items-center gap-2 py-4 px-4 text-xs md:text-sm font-bold border-b-2 transition-all uppercase tracking-wider ${activeTab === tab.id ? 'border-primary text-primary' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
-          >
-            {tab.icon} {tab.label}
-          </button>
-        ))}
-      </div>
+    <Container className="pb-28">
+      <PageHeader
+        title={en ? 'Technology' : '기술'}
+        lead={en ? 'Radar senses, on-device AI decides, and guardians are told. Here is what happens inside.' : '레이더가 감지하고, 기기 안의 AI가 판단하고, 보호자에게 알립니다. 그 안에서 일어나는 일을 소개합니다.'}
+      />
+      <Tabs
+        label={en ? 'Technology sections' : '기술 항목'}
+        active={activeTab}
+        onChange={onTabChange}
+        items={[
+          { id: 'radar', label: en ? 'mmWave radar' : 'mmWave 레이더' },
+          { id: 'ai', label: en ? 'On-device AI' : '온디바이스 AI' },
+          { id: 'data', label: en ? 'Fall risk prediction' : '낙상 위험 예측' },
+        ]}
+      />
 
-      <div className="animate-fade-in-up">
+      <div key={activeTab} className="tab-fade">
         {activeTab === 'radar' && (
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-secondary mb-6 tracking-tight">mmWave Radar Tech</h2>
-              <p className="text-sm md:text-base text-gray-500 mb-8 leading-relaxed font-medium">
-                {locale === 'en' 
-                  ? 'Our core technology is 60GHz mmWave radar. It works in complete darkness, high humidity, and smoke, unlike conventional optical sensors.'
-                  : '허그닉스의 핵심 기술은 60GHz 대역의 mmWave(밀리미터파) 레이더입니다. 빛이 아닌 전파를 사용하기 때문에 완전한 어둠 속에서도 동작하며, 습기가 많은 욕실에서도 정확하게 사람을 감지합니다.'}
-              </p>
-              <div className="space-y-4 mb-8">
-                {(locale === 'en' 
-                  ? ["100% Privacy-preserving (No Camera)", "Sense vital signs (Respiration/Heartbeat)", "10m Range / 120° Field of View"]
-                  : ["프라이버시 100% 보호 (카메라 없음)", "호흡, 심박 등 미세 생체 신호 감지", "최대 10m 감지 거리 / 120도 광시야각"]
-                ).map((txt, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                    <span className="font-bold text-xs md:text-sm text-gray-700">{txt}</span>
-                  </div>
-                ))}
-              </div>
+              <SectionTitle>{en ? 'Seeing movement with radio, not light' : '빛이 아닌 전파로 움직임을 봅니다'}</SectionTitle>
+              <Lead>
+                {en
+                  ? 'Our core technology is 60GHz mmWave radar. It works in complete darkness and in humid bathrooms, where optical sensors struggle.'
+                  : '허그닉스의 핵심 기술은 60GHz 대역의 mmWave(밀리미터파) 레이더입니다. 빛이 아닌 전파를 쓰기 때문에 완전한 어둠 속에서도 동작하고, 습기가 많은 욕실에서도 사람을 정확하게 감지합니다.'}
+              </Lead>
+              <CheckList
+                items={en
+                  ? ['No camera, so privacy stays intact', 'Senses subtle signals like breathing and heartbeat', 'Up to 10m range with a 120° field of view']
+                  : ['카메라가 없어 사생활 침해 걱정이 없습니다', '호흡, 심박 같은 미세한 생체 신호까지 감지합니다', '최대 10m 거리, 120도 넓은 시야']}
+              />
             </div>
-            
-            {/* Real ceiling installation photo */}
-            <div className="relative border border-gray-100 p-4 bg-white shadow-xl rounded-2xl">
-              <div className="overflow-hidden rounded-xl aspect-[4/3] bg-gray-50">
-                <img 
-                  src="/radar-bathroom.jpg.png" 
-                  className="w-full h-full object-cover grayscale-[10%] hover:grayscale-0 transition-all duration-700" 
-                  alt="mmWave Radar Ceiling Installation" 
+            <figure>
+              <picture>
+                <source srcSet="/images/radar-bathroom.webp" type="image/webp" />
+                <img
+                  src="/images/radar-bathroom.jpg"
+                  alt={en ? 'Illustration of radar sensing in a bathroom' : '욕실 레이더 감지 예시 이미지'}
+                  width={2000}
+                  height={977}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full rounded-[24px] object-cover object-[75%_50%]"
                 />
-              </div>
-              <div className="absolute -bottom-4 right-6 bg-secondary text-white text-[10px] font-bold tracking-wider uppercase px-4 py-2 rounded shadow-lg border border-white/10">
-                {locale === 'en' ? 'Ceiling Installation Preview' : '실제 천장 설치 작동 예시'}
-              </div>
-            </div>
+              </picture>
+              <figcaption className="mt-3 text-[13px] text-muted">{en ? 'Illustration of an installation' : '설치 예시 이미지'}</figcaption>
+            </figure>
           </div>
         )}
 
         {activeTab === 'ai' && (
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Data Privacy Flow Diagram */}
-            <div className="order-2 lg:order-1 bg-gray-50 border border-gray-100 rounded-xl p-8 flex flex-col justify-center gap-6 h-[400px] shadow-sm">
-              <div className="text-center mb-1">
-                <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Data Privacy Flow Diagram</span>
-              </div>
-              
-              {/* Step 1 */}
-              <div className="bg-white border border-gray-150 p-4 rounded shadow-sm flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Radio className="text-primary" size={16} />
-                  <div>
-                    <div className="text-xs font-bold text-secondary">1. Raw mmWave Signal</div>
-                    <div className="text-[9px] text-gray-400">{locale === 'en' ? 'Reflected radio waves (No image format)' : '반사된 밀리미터파 신호 (이미지 없음)'}</div>
-                  </div>
-                </div>
-                <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider bg-gray-50 px-2 py-1 rounded">Sensor</span>
-              </div>
-              
-              {/* Divider Line */}
-              <div className="flex justify-center -my-3">
-                <div className="w-[1px] h-4 bg-gray-200"></div>
-              </div>
-              
-              {/* Step 2 */}
-              <div className="bg-secondary border border-white/5 p-4 rounded shadow-md flex items-center justify-between text-white">
-                <div className="flex items-center gap-3">
-                  <Cpu className="text-primary animate-pulse" size={16} />
-                  <div>
-                    <div className="text-xs font-bold">{locale === 'en' ? '2. Local Edge AI Computation' : '2. 로컬 고성능 MCU 연산'}</div>
-                    <div className="text-[9px] text-gray-400">{locale === 'en' ? 'Deep learning model processed locally on chip' : '기기 자체 탑재 딥러닝 알고리즘 분석'}</div>
-                  </div>
-                </div>
-                <span className="text-[9px] font-bold text-primary uppercase tracking-wider bg-primary/10 px-2 py-1 rounded">Edge AI</span>
-              </div>
-              
-              {/* Divider Line */}
-              <div className="flex justify-center -my-3">
-                <div className="w-[1px] h-4 bg-gray-200"></div>
-              </div>
-              
-              {/* Step 3 */}
-              <div className="bg-white border border-gray-150 p-4 rounded shadow-sm flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Shield className="text-green-600" size={16} />
-                  <div>
-                    <div className="text-xs font-bold text-secondary">{locale === 'en' ? '3. Instant Event Alert' : '3. 실시간 위험 이벤트 알림'}</div>
-                    <div className="text-[9px] text-gray-400">{locale === 'en' ? 'Transmit event metadata only when emergency is verified' : '사고 감지 시에만 위급 이벤트 데이터 전송'}</div>
-                  </div>
-                </div>
-                <span className="text-[9px] font-bold text-green-600 uppercase tracking-wider bg-green-50 px-2 py-1 rounded">Guardian</span>
-              </div>
-            </div>
-
-            <div className="order-1 lg:order-2">
-              <h2 className="text-2xl md:text-3xl font-extrabold text-secondary mb-6 tracking-tight">Edge AI Computing</h2>
-              <p className="text-sm md:text-base text-gray-500 mb-8 leading-relaxed font-medium">
-                {locale === 'en' 
-                  ? 'We do not send sensitive sensor data to the cloud. Deep learning algorithms run directly on the high-performance MCU inside the sensor to identify emergencies instantly.'
-                  : '민감한 센서 데이터를 클라우드로 전송하지 않습니다. 허그닉스 센서 내부의 고성능 MCU에서 딥러닝 알고리즘이 직접 동작하여 낙상, 실신 등의 위급 상황을 즉시 판단합니다.'}
-              </p>
-              <div className="bg-white border border-gray-150 border-l-4 border-l-primary p-6 rounded-r-lg shadow-sm">
-                <p className="text-primary text-xs font-bold uppercase tracking-wider mb-2">Why Edge AI?</p>
-                <p className="text-gray-600 text-xs md:text-sm font-semibold leading-relaxed">
-                  {locale === 'en' 
-                    ? 'Security is guaranteed as data never leaves the device. It even works in offline environments to ensure continuous safety.'
-                    : '데이터가 외부로 유출될 걱정이 없으며, 인터넷 연결이 불안정한 환경에서도 기본적인 감지 기능이 실시간으로 작동하여 안전을 보장합니다.'}
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <SectionTitle>{en ? 'Decided inside the device' : '판단은 기기 안에서 끝납니다'}</SectionTitle>
+              <Lead>
+                {en
+                  ? 'Sensitive sensor data is not sent to the cloud. A deep learning model runs on the MCU inside the sensor and recognizes emergencies such as falls and fainting on the spot.'
+                  : '민감한 센서 데이터를 클라우드로 보내지 않습니다. 센서 안의 MCU에서 딥러닝 알고리즘이 직접 동작해 낙상, 실신 같은 위급 상황을 그 자리에서 판단합니다.'}
+              </Lead>
+              <div className="mt-8 rounded-2xl bg-primary-soft p-6">
+                <h3 className="text-[17px] font-bold">{en ? 'Why on-device?' : '기기 안에서 처리하는 이유'}</h3>
+                <p className="mt-2 text-[15.5px] text-body">
+                  {en
+                    ? 'Data never leaves the device, and basic detection keeps working even when the internet connection is unstable.'
+                    : '데이터가 밖으로 나가지 않으니 유출 걱정이 없고, 인터넷 연결이 불안정해도 기본 감지 기능은 계속 작동합니다.'}
                 </p>
               </div>
             </div>
+
+            <ol className="rounded-[24px] bg-mist p-6 md:p-10">
+              {[
+                { icon: Radio, t: en ? 'Radar signal' : '레이더 신호', d: en ? 'Reflected radio waves. No image is ever formed.' : '반사된 밀리미터파 신호. 이미지는 만들어지지 않습니다.' },
+                { icon: Cpu, t: en ? 'On-device analysis' : '기기 안 분석', d: en ? 'The deep learning model inside the sensor judges what happened.' : '센서에 탑재된 딥러닝 모델이 상황을 판단합니다.' },
+                { icon: Bell, t: en ? 'Alert only when needed' : '필요할 때만 알림', d: en ? 'Event data is sent only when an emergency is detected.' : '위급 상황일 때만 이벤트 정보를 보냅니다.' },
+              ].map((s, i, arr) => (
+                <li key={s.t} className="relative flex gap-5 pb-8 last:pb-0">
+                  {i < arr.length - 1 && <span aria-hidden className="absolute left-[23px] top-12 bottom-0 w-px bg-ink/15" />}
+                  <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${i === 1 ? 'bg-ink text-white' : 'bg-white text-primary'}`}>
+                    <s.icon size={20} aria-hidden />
+                  </span>
+                  <div className="pt-1">
+                    <h3 className="text-[17px] font-bold">{s.t}</h3>
+                    <p className="mt-1 text-[15px] text-muted">{s.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         )}
 
         {activeTab === 'data' && (
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Column: Context Explanation */}
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <span className="text-primary font-bold text-xs uppercase tracking-widest block mb-2">Integrated AI Engine</span>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-secondary mb-6 tracking-tight">AI Fall Risk Prediction</h2>
-              <p className="text-sm md:text-base text-gray-500 mb-8 leading-relaxed font-medium">
-                {locale === 'en' 
-                  ? 'Instead of analyzing behavior patterns in isolation, the Hugnics AI engine integrates daily activity, sleep patterns, and bathroom stays to proactively predict potential fall risk probability.'
-                  : '활동량 분석, 수면 분석, 화장실 이상 체류 데이터를 개별적으로 파악하는 데 그치지 않고, 허그닉스 AI 엔진이 이 세 가지 핵심 데이터를 종합적으로 통합 분석하여 고령자나 환자의 실시간 낙상 위험 확률을 정밀하게 예측합니다.'}
-              </p>
-              
-              <div className="border border-primary/20 bg-orange-50/30 p-6 rounded-lg">
-                <span className="text-[10px] font-bold text-primary tracking-widest uppercase block mb-1.5">Key Benefit</span>
-                <p className="text-xs md:text-sm text-gray-600 font-semibold leading-relaxed">
-                  {locale === 'en'
-                    ? 'Transitioning from passive post-accident detection to proactive prevention by analyzing continuous lifestyle indicators.'
-                    : '단순히 사고 발생 후 감지하는 소극적인 모니터링을 넘어, 라이프스타일 징후 분석을 통해 낙상 사고를 선제적으로 예측하고 예방합니다.'}
-                </p>
-              </div>
+              <SectionTitle>{en ? 'From detecting falls to predicting them' : '감지를 넘어 예측으로'}</SectionTitle>
+              <Lead>
+                {en
+                  ? 'The Hugnics AI engine combines daily activity, sleep and bathroom stays to estimate how fall risk is changing, instead of reading each signal on its own.'
+                  : '활동량, 수면, 화장실 체류 시간을 따로 보지 않습니다. 허그닉스 AI 엔진이 세 가지 데이터를 함께 분석해 낙상 위험이 어떻게 달라지는지 예측합니다.'}
+              </Lead>
+              <p className="mt-6 text-[15px] text-muted">{en ? 'In development' : '개발 진행 중'}</p>
             </div>
-            
-            {/* Right Column: Dynamic Flow Infographic Card */}
-            <div className="lg:col-span-7 bg-gray-50 border border-gray-100 rounded-xl p-8 flex flex-col gap-6 shadow-sm">
-              <div className="text-center mb-1">
-                <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Multi-Data Integration Flow</span>
+
+            <div className="lg:col-span-7">
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  { icon: Activity, t: en ? 'Activity' : '활동량', d: en ? 'Daily and weekly patterns' : '하루, 한 주의 행동 패턴' },
+                  { icon: Moon, t: en ? 'Sleep' : '수면', d: en ? 'Tossing and breathing' : '뒤척임과 호흡 패턴' },
+                  { icon: Clock, t: en ? 'Bathroom stays' : '화장실 체류', d: en ? 'Unusually long stays' : '평소보다 긴 체류' },
+                ].map((s) => (
+                  <div key={s.t} className="rounded-2xl bg-mist p-5">
+                    <s.icon size={20} className="text-primary" aria-hidden />
+                    <h3 className="mt-4 text-[17px] font-bold">{s.t}</h3>
+                    <p className="mt-1 text-[14.5px] text-muted">{s.d}</p>
+                  </div>
+                ))}
               </div>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {/* Source 1 */}
-                <div className="bg-white border border-gray-150 p-4 rounded shadow-sm text-center">
-                  <Activity className="text-primary mx-auto mb-3" size={20} />
-                  <div className="text-xs font-bold text-secondary mb-1.5">{locale === 'en' ? 'Activity Analysis' : '활동량 분석'}</div>
-                  <div className="text-[9px] text-gray-400 leading-normal">{locale === 'en' ? 'Daily behavioral tracking' : '일간/주간 행동 패턴 추적'}</div>
-                </div>
-                
-                {/* Source 2 */}
-                <div className="bg-white border border-gray-150 p-4 rounded shadow-sm text-center">
-                  <HelpCircle className="text-primary mx-auto mb-3" size={20} />
-                  <div className="text-xs font-bold text-secondary mb-1.5">{locale === 'en' ? 'Sleep Analytics' : '수면 분석'}</div>
-                  <div className="text-[9px] text-gray-400 leading-normal">{locale === 'en' ? 'Sleep quality & vital trends' : '뒤척임 및 호흡 패턴 측정'}</div>
-                </div>
-                
-                {/* Source 3 */}
-                <div className="bg-white border border-gray-150 p-4 rounded shadow-sm text-center">
-                  <Lock className="text-primary mx-auto mb-3" size={20} />
-                  <div className="text-xs font-bold text-secondary mb-1.5">{locale === 'en' ? 'Bathroom Duration' : '화장실 이상체류'}</div>
-                  <div className="text-[9px] text-gray-400 leading-normal">{locale === 'en' ? 'Over-stay alert tracking' : '체류 시간 이상 징후 감지'}</div>
-                </div>
-              </div>
-              
-              {/* Converging Indicator */}
-              <div className="flex justify-center -my-3">
-                <div className="w-[1px] h-6 bg-gray-200"></div>
-              </div>
-              
-              {/* Converged AI Engine Output */}
-              <div className="bg-secondary text-white border border-white/5 p-6 rounded shadow-md text-center">
-                <Cpu className="text-primary mx-auto mb-3 animate-pulse" size={24} />
-                <div className="text-sm font-bold text-white mb-2">{locale === 'en' ? 'Integrated AI Risk Prediction' : '통합 AI 낙상 위험 예측'}</div>
-                <p className="text-[10px] text-gray-400 max-w-md mx-auto leading-relaxed">
-                  {locale === 'en'
-                    ? 'Aggregates lifestyle factors to predict pre-accident warning signs and changes in fall probability.'
-                    : '수집된 다차원 지표들을 통합 학습하여, 단순 낙상 상태 식별을 넘어 사전 징후 및 낙상 위험 확률의 변화를 선제적으로 도출합니다.'}
+              <div aria-hidden className="mx-auto h-8 w-px bg-ink/20" />
+              <div className="rounded-2xl bg-ink p-7 text-white">
+                <h3 className="text-[19px] font-bold text-white">{en ? 'Integrated fall risk prediction' : '통합 낙상 위험 예측'}</h3>
+                <p className="mt-2 text-[15px] text-white/70">
+                  {en
+                    ? 'Learns from these signals together to spot early warning signs and shifts in fall risk.'
+                    : '여러 지표를 함께 학습해 낙상 전에 나타나는 징후와 위험도의 변화를 찾아냅니다.'}
                 </p>
               </div>
             </div>
           </div>
         )}
       </div>
-    </div>
+    </Container>
   );
 });
 
-// --- Product Page ---
-export const ProductPage: React.FC<{ activeTab: string; onTabChange: (t: string) => void }> = memo(({ activeTab, onTabChange }) => {
-  const { locale, t } = useTranslation();
+// --- 제품 ---
+export const ProductPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }) => {
+  const { locale } = useTranslation();
+  const en = locale === 'en';
+  const specs = [
+    { label: en ? 'Installation' : '설치 방식', val: en ? 'Plugs straight into a 220V outlet' : '220V 콘센트에 바로 꽂기' },
+    { label: en ? 'Power' : '전원', val: en ? '220V AC (5V DC adapter planned)' : '220V AC (5V DC 어댑터 지원 예정)' },
+    { label: en ? 'Connectivity' : '통신 규격', val: en ? 'Under selection' : '선정 중' },
+    { label: en ? 'Water resistance' : '방수 등급', val: en ? 'IP66 (in development)' : 'IP66 (개발 중)' },
+  ];
   return (
-    <div className="pt-32 pb-20 max-w-7xl mx-auto px-6 lg:px-12">
-      <div className="mb-10">
-        <span className="text-primary font-bold text-xs uppercase tracking-widest block mb-2">Product</span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-secondary tracking-tight">The Platform.</h1>
-      </div>
-      
-      {/* Tab bar */}
-      <div className="flex gap-4 md:gap-8 border-b border-gray-100 mb-12 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {['hardware', 'software'].map(id => (
-          <button 
-            key={id} 
-            onClick={() => onTabChange(id)} 
-            className={`py-4 px-4 text-xs md:text-sm font-bold border-b-2 transition-all uppercase tracking-wider ${activeTab === id ? 'border-primary text-primary' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
-          >
-            {id}
-          </button>
-        ))}
-      </div>
-      
-      <div className="animate-fade-in-up">
+    <Container className="pb-28">
+      <PageHeader
+        title={en ? 'Product' : '제품'}
+        lead={en ? 'A small sensor you plug into the wall, and the app and dashboard that receive its alerts.' : '콘센트에 꽂는 작은 센서와, 알림을 받는 앱과 대시보드로 이루어져 있습니다.'}
+      />
+      <Tabs
+        label={en ? 'Product sections' : '제품 항목'}
+        active={activeTab}
+        onChange={onTabChange}
+        items={[
+          { id: 'hardware', label: en ? 'Sensor' : '센서' },
+          { id: 'software', label: en ? 'App and dashboard' : '앱과 대시보드' },
+        ]}
+      />
+
+      <div key={activeTab} className="tab-fade">
         {activeTab === 'hardware' && (
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
-            {/* Left Col: Device Display Frame (Plug and Arm Types) */}
-            <div className="w-full lg:w-1/2 flex flex-col gap-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="border border-gray-100 p-4 bg-white shadow-sm rounded-xl">
-                  <div className="overflow-hidden rounded-lg aspect-square bg-gray-50 flex items-center justify-center">
-                    <img src="/hardware-plug.png" className="w-full h-full object-contain hover:scale-105 transition-transform duration-500" alt="Hugnics Care Sensor Plug Type" />
-                  </div>
-                  <div className="text-center mt-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Plug Type</div>
-                </div>
-                <div className="border border-gray-100 p-4 bg-white shadow-sm rounded-xl">
-                  <div className="overflow-hidden rounded-lg aspect-square bg-gray-50 flex items-center justify-center">
-                    <img src="/hardware-arm.png" className="w-full h-full object-contain hover:scale-105 transition-transform duration-500" alt="Hugnics Care Sensor Arm Type" />
-                  </div>
-                  <div className="text-center mt-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Adjustable Arm Type</div>
-                </div>
-              </div>
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="grid grid-cols-2 gap-3 lg:col-span-7">
+              {[
+                { src: '/images/hardware-plug.webp', label: en ? 'Plug type' : '플러그형', w: 1000, h: 750 },
+                { src: '/images/hardware-arm.webp', label: en ? 'Adjustable arm type' : '각도 조절 암형', w: 1000, h: 666 },
+              ].map((p) => (
+                <figure key={p.src} className="rounded-[24px] bg-white p-4 ring-1 ring-line">
+                  <img src={p.src} alt={p.label} width={p.w} height={p.h} loading="lazy" className="aspect-square w-full object-contain" />
+                  <figcaption className="pb-1 text-center text-[14px] font-semibold text-body">{p.label}</figcaption>
+                </figure>
+              ))}
             </div>
-            
-            {/* Right Col: Product Spec Grid Table */}
-            <div className="w-full lg:w-1/2">
-              <div className="inline-block bg-primary/10 text-primary px-3 py-1 rounded text-xs font-bold tracking-wider mb-4 uppercase">Model: HUG-S100</div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-secondary mb-6 tracking-tight">Hugnics Care Sensor</h2>
-              
-              <div className="border-t border-gray-100 divide-y divide-gray-100 mt-6">
-                {[
-                  { 
-                    label: locale === 'en' ? 'Installation' : '설치 방식', 
-                    val: locale === 'en' ? 'Direct 220V wall plug' : '220V 콘센트 직접 플러그인' 
-                  },
-                  { 
-                    label: locale === 'en' ? 'Connectivity' : '통신 규격', 
-                    val: locale === 'en' ? 'Under selection' : '개발 및 선정 중' 
-                  },
-                  { 
-                    label: locale === 'en' ? 'Power' : '전원 공급', 
-                    val: locale === 'en' ? '220V AC (Compatible with 5V DC adapter)' : '220V AC (5V DC 어댑터 지원 예정)' 
-                  },
-                  { 
-                    label: locale === 'en' ? 'Waterproof' : '방수 등급', 
-                    val: locale === 'en' ? 'IP66 (In development)' : 'IP66 (개발 진행 중)' 
-                  }
-                ].map((item, i) => (
-                  <div key={i} className="py-4 flex justify-between items-center text-sm font-medium">
-                    <span className="text-gray-400 font-bold uppercase tracking-wider text-xs">{item.label}</span>
-                    <span className="text-secondary font-bold text-right">{item.val}</span>
+            <div className="lg:col-span-5">
+              <p className="text-[14px] font-semibold text-primary">{en ? 'Model HUG-S100' : '모델 HUG-S100'}</p>
+              <SectionTitle>Hugnics Care Sensor</SectionTitle>
+              <dl className="mt-8 divide-y divide-line border-y border-line">
+                {specs.map((s) => (
+                  <div key={s.label} className="flex items-baseline justify-between gap-6 py-4">
+                    <dt className="text-[15px] text-muted">{s.label}</dt>
+                    <dd className="text-right text-[15.5px] font-semibold text-ink">{s.val}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </div>
           </div>
         )}
 
         {activeTab === 'software' && (
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Mobile App Section */}
-            <div className="p-8 bg-white border border-gray-150 rounded-xl shadow-sm flex flex-col justify-between min-h-[350px]">
-              <div>
-                <div className="flex items-center gap-3 text-primary mb-6">
-                  <Smartphone size={28} />
-                  <span className="text-[9px] font-bold text-gray-400 tracking-wider uppercase">Mobile App</span>
-                </div>
-                <h3 className="text-2xl font-bold text-secondary mb-4 tracking-tight">Guardian App</h3>
-                <ul className="space-y-3.5 text-xs text-gray-600 font-semibold mt-6">
-                  <li className="flex items-center gap-2.5"><CheckCircle size={16} className="text-primary"/> {locale === 'en' ? 'Instant Kakao/SMS Alerts' : '긴급 상황 알림톡 발송'}</li>
-                  <li className="flex items-center gap-2.5"><CheckCircle size={16} className="text-primary"/> {locale === 'en' ? 'Sleep & Activity Reports' : '수면/활동량 리포트'}</li>
-                </ul>
-              </div>
-              <div className="text-[10px] font-bold text-gray-400 tracking-wide pt-6 border-t border-gray-50 uppercase">
-                {locale === 'en' ? 'Platforms: iOS / Android' : '플랫폼: iOS / Android 정식 서비스 지원'}
-              </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="flex flex-col rounded-[24px] bg-mist p-8 md:p-10">
+              <Smartphone size={28} strokeWidth={1.75} className="text-primary" aria-hidden />
+              <h3 className="mt-6 text-[24px] font-extrabold">{en ? 'Guardian app' : '보호자 앱'}</h3>
+              <p className="mt-2 text-[16px] text-muted">{en ? 'For families who live apart' : '떨어져 사는 가족을 위해'}</p>
+              <CheckList items={en ? ['Instant KakaoTalk and SMS alerts', 'Sleep and activity reports'] : ['위급 상황 알림톡 발송', '수면과 활동량 리포트']} />
+              <p className="mt-auto pt-10 text-[14px] text-muted">iOS, Android</p>
             </div>
-            
-            {/* Web Dashboard Section */}
-            <div className="p-8 bg-secondary text-white rounded-xl shadow-lg flex flex-col justify-between min-h-[350px] border border-white/5">
-              <div>
-                <div className="flex items-center gap-3 text-primary mb-6">
-                  <Activity size={28} />
-                  <span className="text-[9px] font-bold text-gray-500 tracking-wider uppercase">Web Platform</span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 tracking-tight">Admin Dashboard</h3>
-                <ul className="space-y-3.5 text-xs text-gray-300 font-semibold mt-6">
-                  <li className="flex items-center gap-2.5"><CheckCircle size={16} className="text-primary"/> {locale === 'en' ? 'Multi-room Monitoring' : '호실별 통합 관제 모니터링'}</li>
-                  <li className="flex items-center gap-2.5"><CheckCircle size={16} className="text-primary"/> {locale === 'en' ? 'API Data Integration' : 'API 데이터 연동 지원'}</li>
-                </ul>
-              </div>
-              <div className="text-[10px] font-bold text-gray-500 tracking-wide pt-6 border-t border-white/5 uppercase">
-                {locale === 'en' ? 'Secured Corporate Network System' : '보안이 적용된 통합 B2B 관제 시스템'}
-              </div>
+            <div className="flex flex-col rounded-[24px] bg-ink p-8 text-white md:p-10">
+              <LayoutDashboard size={28} strokeWidth={1.75} className="text-primary" aria-hidden />
+              <h3 className="mt-6 text-[24px] font-extrabold text-white">{en ? 'Facility dashboard' : '기관용 대시보드'}</h3>
+              <p className="mt-2 text-[16px] text-white/60">{en ? 'For care facilities and agencies' : '요양기관과 돌봄 기관을 위해'}</p>
+              <CheckList dark items={en ? ['Monitor every room in one place', 'Data integration through an API'] : ['호실별 통합 관제', 'API 데이터 연동']} />
+              <p className="mt-auto pt-10 text-[14px] text-white/50">{en ? 'Runs on a secured network' : '보안이 적용된 B2B 관제 시스템'}</p>
             </div>
           </div>
         )}
       </div>
-    </div>
+    </Container>
   );
 });
 
-// --- Company Page ---
-export const CompanyPage: React.FC<{ activeTab: string; onTabChange: (t: string) => void }> = memo(({ activeTab, onTabChange }) => {
+// --- 회사 ---
+export const CompanyPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }) => {
   const { locale, t } = useTranslation();
+  const en = locale === 'en';
+  const team = [
+    {
+      name: en ? 'Jihun Han' : '한지훈', role: 'CEO',
+      specialty: en ? 'Semiconductors and embedded systems' : '반도체 전공, 임베디드 시스템',
+      desc: en ? 'Leads the radar hardware architecture, drawing on a background in semiconductors and systems.' : '반도체와 시스템 설계 전문성을 바탕으로 허그닉스의 레이더 아키텍처를 총괄합니다.',
+    },
+    {
+      name: en ? 'Sungho Park' : '박성호', role: 'CTO',
+      specialty: en ? 'AI algorithms and mathematics' : 'AI 알고리즘, 수학',
+      desc: en ? 'Builds the deep learning models that read radar signals, grounded in mathematical modeling.' : '수학적 모델링을 바탕으로 레이더 신호를 정밀하게 분석하는 딥러닝 알고리즘을 개발합니다.',
+    },
+    {
+      name: en ? 'Gibo Jung' : '정기보', role: 'CISO',
+      specialty: en ? 'Healthcare data protection' : '헬스케어 개인정보보호',
+      desc: en ? 'Protects and manages sensitive biometric data as a security specialist.' : '데이터 보안 전문가로서 사용자의 민감한 생체 정보를 보호하고 관리합니다.',
+    },
+  ];
   return (
-    <div className="pt-32 pb-20 max-w-7xl mx-auto px-6 lg:px-12">
-      <div className="mb-10">
-        <span className="text-primary font-bold text-xs uppercase tracking-widest block mb-2">Company</span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-secondary tracking-tight">With People.</h1>
-      </div>
-      
-      {/* Clean Tab bar */}
-      <div className="flex gap-4 md:gap-8 border-b border-gray-100 mb-12 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {['team', 'vision', 'careers'].map(id => (
-          <button 
-            key={id} 
-            onClick={() => onTabChange(id)} 
-            className={`py-4 px-4 text-xs md:text-sm font-bold border-b-2 transition-all uppercase tracking-wider ${activeTab === id ? 'border-primary text-primary' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
-          >
-            {id}
-          </button>
-        ))}
-      </div>
-      
-      <div className="animate-fade-in-up">
+    <Container className="pb-28">
+      <PageHeader
+        title={en ? 'Company' : '회사'}
+        lead={en ? 'We are a small team building care technology that people can live with.' : '사람이 함께 살 수 있는 돌봄 기술을 만드는 작은 팀입니다.'}
+      />
+      <Tabs
+        label={en ? 'Company sections' : '회사 항목'}
+        active={activeTab}
+        onChange={onTabChange}
+        items={[
+          { id: 'team', label: en ? 'Team' : '팀' },
+          { id: 'vision', label: en ? 'Vision' : '비전' },
+          { id: 'careers', label: en ? 'Careers' : '채용' },
+        ]}
+      />
+
+      <div key={activeTab} className="tab-fade">
         {activeTab === 'team' && (
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { name: locale === 'en' ? 'Jihun Han' : '한지훈', role: 'CEO', specialty: locale === 'en' ? 'Embedded Expert' : '반도체 전공 / 임베디드 전문가', desc: locale === 'en' ? 'Directs hardware architecture based on semiconductor expertise.' : '반도체 설계 및 시스템 분야의 전문성을 바탕으로, 허그닉스의 레이더 아키텍처를 총괄합니다.', color: 'orange', code: 'JH' },
-              { name: locale === 'en' ? 'Sungho Park' : '박성호', role: 'CTO', specialty: locale === 'en' ? 'AI Algorithm Expert' : 'AI 알고리즘 및 수학 전문가', desc: locale === 'en' ? 'Develops precision deep learning algorithms for signal analysis.' : '수학적 모델링을 기반으로 레이더 신호를 정밀 분석하는 독자적인 딥러닝 알고리즘을 개발합니다.', color: 'blue', code: 'SP' },
-              { name: locale === 'en' ? 'Gibo Jung' : '정기보', role: 'CISO', specialty: locale === 'en' ? 'Security Expert' : '헬스케어 개인정보보호 전문가', desc: locale === 'en' ? 'Protects sensitive biometric data as a security specialist.' : '데이터 보안 전문가로서, 사용자들의 민감한 생체 정보를 철저하게 보호하고 관리합니다.', color: 'gray', code: 'GJ' }
-            ].map((m, i) => (
-              <div key={i} className="bg-white border border-gray-100 p-8 rounded-lg shadow-sm hover:shadow-md hover:border-gray-200 transition-all duration-300">
-                <div className="flex justify-between items-start mb-6">
-                  {/* Square monogram avatar badge instead of round colored circles */}
-                  <div className="w-12 h-12 bg-gray-50 border border-gray-150 flex items-center justify-center font-bold text-secondary text-sm rounded">
-                    {m.code}
-                  </div>
-                  <span className="text-[10px] font-bold text-primary tracking-widest uppercase bg-orange-50 px-2.5 py-1 rounded">
-                    {m.role}
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-secondary mb-1 tracking-tight">{m.name}</h3>
-                <p className="text-gray-400 font-bold text-xs mb-4 uppercase tracking-wider">{m.specialty}</p>
-                <p className="text-gray-500 text-xs md:text-sm leading-relaxed font-medium">{m.desc}</p>
-              </div>
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-3">
+            {team.map((m) => (
+              <article key={m.role} className="border-t-2 border-ink pt-6">
+                <p className="text-[14px] font-semibold text-primary">{m.role}</p>
+                <h3 className="mt-2 text-[24px] font-extrabold">{m.name}</h3>
+                <p className="mt-1 text-[15px] text-muted">{m.specialty}</p>
+                <p className="mt-5 text-[16px] text-body">{m.desc}</p>
+              </article>
             ))}
           </div>
         )}
 
         {activeTab === 'vision' && (
-          <div className="p-12 md:p-20 bg-secondary text-white rounded-xl shadow-lg relative overflow-hidden border border-white/5">
-            <div className="max-w-3xl">
-              <span className="text-primary text-xs font-bold tracking-widest uppercase mb-6 block">Vision & Mission</span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-8 leading-tight tracking-tight">
-                Invisible Safety,<br />
-                <span className="text-primary italic font-serif font-semibold">Warm Care.</span>
-              </h2>
-              <div className="h-[1px] w-20 bg-primary mb-8 animate-pulse"></div>
-              <p className="text-base md:text-xl text-gray-400 font-medium leading-relaxed">
-                {locale === 'en' 
-                  ? 'We believe technology is most human when it remains invisible. Our vision is to provide care without surveillance, and freedom without restriction.'
-                  : '우리는 기술이 드러나지 않을 때 가장 인간적이라고 믿습니다. 감시가 아닌 보살핌을, 구속이 아닌 자유를 제공하는 것이 허그닉스의 비전입니다.'}
-              </p>
-            </div>
+          <div className="rounded-[28px] bg-ink px-7 py-14 text-white md:px-16 md:py-24">
+            <h2 className="text-[2.5rem] font-extrabold text-white md:text-[4rem]" style={{ lineHeight: 1.1, letterSpacing: '-0.045em' }}>
+              {en ? <>Invisible safety,<br />warm care.</> : <>보이지 않는 안전,<br />따뜻한 돌봄.</>}
+            </h2>
+            <p className="mt-8 max-w-2xl text-[17px] text-white/70 md:text-[20px]" style={{ lineHeight: 1.7 }}>
+              {en
+                ? 'We believe technology is most human when it stays out of sight. Our vision is care without surveillance, and freedom without restraint.'
+                : '우리는 기술이 드러나지 않을 때 가장 인간적이라고 믿습니다. 감시가 아닌 보살핌을, 구속이 아닌 자유를 드리는 것이 허그닉스의 비전입니다.'}
+            </p>
           </div>
         )}
 
         {activeTab === 'careers' && (
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold mb-6 tracking-tight">{locale === 'en' ? 'Join Our Mission' : '함께 성장할 동료를 찾습니다.'}</h3>
-            {[
-              { job: 'Tiny AI Engineer', dept: 'R&D Center', loc: 'Seoul' }
-            ].map((j, i) => (
-              <div key={i} className="p-6 border border-gray-100 rounded-lg hover:border-primary bg-white hover:shadow-sm transition-all flex justify-between items-center group cursor-pointer">
-                <div>
-                  <h4 className="text-lg font-bold text-secondary group-hover:text-primary transition-colors">{j.job}</h4>
-                  <p className="text-gray-400 font-bold text-xs mt-1">{j.dept} | {j.loc}</p>
-                </div>
-                <span className="bg-orange-50 text-primary font-bold px-4 py-1.5 rounded text-xs uppercase tracking-wider">{t.common.hiring}</span>
-              </div>
-            ))}
+          <div>
+            <SectionTitle>{en ? 'Join our mission' : '함께 만들 동료를 찾습니다'}</SectionTitle>
+            <ul className="mt-8 divide-y divide-line border-y border-line">
+              {[{ job: 'Tiny AI Engineer', dept: 'R&D', loc: en ? 'Seoul' : '서울' }].map((j) => (
+                <li key={j.job} className="flex flex-wrap items-center justify-between gap-4 py-6">
+                  <div>
+                    <h3 className="text-[20px] font-bold">{j.job}</h3>
+                    <p className="mt-1 text-[15px] text-muted">{j.dept}, {j.loc}</p>
+                  </div>
+                  <span className="rounded-full bg-primary-soft px-3.5 py-1.5 text-[14px] font-semibold text-primary">{t.common.hiring}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[15px] text-muted">
+              {en ? 'Send your résumé to ' : '지원은 '}
+              <a href="mailto:contact@hugnics.com" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">contact@hugnics.com</a>
+              {en ? '.' : '으로 보내 주세요.'}
+            </p>
           </div>
         )}
       </div>
-    </div>
+    </Container>
   );
 });
 
-// --- Support Page ---
-export const SupportPage: React.FC<{ activeTab: string; onTabChange: (t: string) => void; onOpenContact: () => void }> = memo(({ activeTab, onTabChange, onOpenContact }) => {
+// --- 고객지원 ---
+export const SupportPage: React.FC<TabProps & { onOpenContact: () => void }> = memo(({ onOpenContact }) => {
   const { locale, t } = useTranslation();
+  const en = locale === 'en';
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     {
-      q: locale === 'en' ? "Is there really no camera?" : "카메라가 정말 없나요?",
-      a: locale === 'en' 
-        ? "Yes, Hugnics sensors use radio waves (Radar), not optical cameras. Therefore, video recording is impossible, and there are no privacy concerns." 
-        : "네, 허그닉스 센서는 광학 카메라가 아닌 전파(Radar)를 사용합니다. 따라서 영상 촬영이나 녹화가 불가능하며, 사생활 침해 걱정이 전혀 없습니다."
+      q: en ? 'Is there really no camera?' : '카메라가 정말 없나요?',
+      a: en
+        ? 'Yes. Hugnics sensors use radio waves (radar), not an optical camera, so they cannot take or record video.'
+        : '네. 허그닉스 센서는 광학 카메라가 아닌 전파(레이더)를 사용합니다. 그래서 영상 촬영이나 녹화 자체가 불가능합니다.',
     },
     {
-      q: locale === 'en' ? "Does it detect pets?" : "반려동물도 감지하나요?",
-      a: locale === 'en'
-        ? "Our AI algorithm specifically filters for human breathing and movement patterns. We have minimized false alarms from pets like dogs or cats."
-        : "AI 알고리즘이 사람의 호흡과 움직임 패턴만을 선별하여 감지합니다. 강아지나 고양이의 움직임으로 인한 오작동을 최소화했습니다."
+      q: en ? 'Does it detect pets?' : '반려동물도 감지하나요?',
+      a: en
+        ? 'Our AI looks for human breathing and movement patterns, which keeps false alarms from dogs and cats to a minimum.'
+        : 'AI가 사람의 호흡과 움직임 패턴을 골라 감지합니다. 강아지나 고양이 때문에 생기는 오작동을 최소화했습니다.',
     },
     {
-      q: locale === 'en' ? "Is it difficult to install?" : "설치가 어렵나요?",
-      a: locale === 'en'
-        ? "It is simple. Just plug it into any power outlet. We provide a step-by-step guide through our app."
-        : "매우 간단합니다. 전원 연결은 콘센트에 꽂기만 하면 됩니다. 전용 앱을 통해 단계별 설치 가이드를 제공해 드립니다."
+      q: en ? 'Is it hard to install?' : '설치가 어렵나요?',
+      a: en
+        ? 'No. Plug it into an outlet, and the app walks you through the rest step by step.'
+        : '어렵지 않습니다. 콘센트에 꽂으면 되고, 나머지는 앱이 단계별로 안내해 드립니다.',
     },
     {
-      q: locale === 'en' ? "Can multiple guardians receive alerts?" : "보호자 여러 명이 알림을 받을 수 있나요?",
-      a: locale === 'en'
-        ? "Yes, you can register multiple family members or staff in the app to receive instant emergency notifications simultaneously."
-        : "네, 가족이나 시설 종사자 등 여러 명을 보호자로 등록할 수 있습니다. 위급 상황 시 등록된 모든 인원에게 실시간 알림이 전송됩니다."
-    }
+      q: en ? 'Can several guardians get alerts?' : '보호자 여러 명이 알림을 받을 수 있나요?',
+      a: en
+        ? 'Yes. You can register family members and care staff, and everyone registered is alerted at the same time.'
+        : '네. 가족이나 시설 종사자 등 여러 명을 보호자로 등록할 수 있고, 위급 상황이면 등록된 모두에게 알림이 갑니다.',
+    },
   ];
 
   return (
-    <div className="pt-32 pb-20 max-w-5xl mx-auto px-6 lg:px-12 animate-fade-in-up">
-      <div className="mb-12">
-        <span className="text-primary font-bold text-xs uppercase tracking-widest block mb-2">Support Center</span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-secondary tracking-tight">How can we help?</h1>
+    <Container className="pb-28">
+      <PageHeader
+        title={en ? 'Support' : '고객지원'}
+        lead={en ? 'Questions about adoption, installation or privacy? Start here.' : '도입, 설치, 개인정보에 대해 궁금한 점이 있다면 여기서 시작하세요.'}
+      />
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="flex flex-col rounded-[24px] bg-primary-soft p-8 md:p-10">
+          <MessageCircle size={28} strokeWidth={1.75} className="text-primary" aria-hidden />
+          <h2 className="mt-6 text-[24px] font-extrabold">{en ? 'Adoption inquiry' : '1:1 도입 문의'}</h2>
+          <p className="mt-2 text-[16px] text-body">{en ? 'Tell us about your facility and we will suggest the right setup.' : '도입 목적과 환경을 알려 주시면 맞는 구성을 안내해 드립니다.'}</p>
+          <div className="mt-8">
+            <Button onClick={onOpenContact}>{t.common.inquiry}</Button>
+          </div>
+        </div>
+        <div className="flex flex-col rounded-[24px] bg-mist p-8 md:p-10">
+          <FileText size={28} strokeWidth={1.75} className="text-ink" aria-hidden />
+          <h2 className="mt-6 text-[24px] font-extrabold">{en ? 'User manual' : '사용자 매뉴얼'}</h2>
+          <p className="mt-2 text-[16px] text-body">{en ? 'The installation and app setup guide is being prepared.' : 'HUG-S100 설치와 앱 연동 매뉴얼을 준비하고 있습니다.'}</p>
+          <p className="mt-8 text-[15px] font-semibold text-muted">{en ? 'Coming soon' : '준비 중'}</p>
+        </div>
       </div>
 
-      {/* Action Cards */}
-      <div className="grid md:grid-cols-2 gap-8 mb-16">
-        <div onClick={onOpenContact} className="p-10 bg-orange-50/50 border border-orange-100 rounded-xl cursor-pointer hover:shadow-sm transition-all group">
-          <MessageCircle className="text-primary mb-6 transition-transform group-hover:scale-105" size={36}/>
-          <h3 className="text-xl font-bold text-secondary mb-3 tracking-tight">{locale === 'en' ? 'B2B Inquiry' : '1:1 도입 문의'}</h3>
-          <p className="text-gray-500 text-xs md:text-sm font-semibold mb-6 leading-relaxed">{locale === 'en' ? 'Our experts will respond to your business needs.' : '전문가가 도입 목적에 맞는 최적의 솔루션을 안내해 드립니다.'}</p>
-          <p className="text-primary text-xs font-bold flex items-center gap-1.5 uppercase tracking-wider">{t.common.inquiry} <ArrowRight size={14}/></p>
-        </div>
-        
-        <div className="p-10 bg-gray-50/50 border border-gray-100 rounded-xl group transition-all">
-          <FileText className="text-secondary mb-6" size={36}/>
-          <h3 className="text-xl font-bold text-secondary mb-3 tracking-tight">{locale === 'en' ? 'User Manual' : '사용자 매뉴얼'}</h3>
-          <p className="text-gray-500 text-xs md:text-sm font-semibold mb-6 leading-relaxed">{locale === 'en' ? 'Detailed setup guide is currently in preparation.' : 'HUG-S100 설치 및 앱 연동 매뉴얼이 준비 중입니다.'}</p>
-          <p className="text-gray-400 text-xs font-bold flex items-center gap-1.5 uppercase tracking-wider">{locale === 'en' ? 'Coming Soon' : '준비 중'}</p>
-        </div>
-      </div>
-
-      {/* FAQ Accordion Section */}
-      <div className="bg-white rounded-xl border border-gray-100 p-8 md:p-12 shadow-sm">
-        <div className="flex items-center gap-3.5 mb-10">
-          <HelpCircle size={24} className="text-primary"/>
-          <h2 className="text-xl md:text-2xl font-bold text-secondary tracking-tight">Frequently Asked Questions</h2>
-        </div>
-        
-        <div className="divide-y divide-gray-100">
-          {faqs.map((faq, idx) => (
-            <div key={idx} className="py-2">
-              <button 
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="w-full flex justify-between items-center py-5 text-left group"
-              >
-                <span className="text-base font-bold text-secondary group-hover:text-primary transition-colors flex gap-3">
-                  <span className="text-primary/45 font-mono">Q.</span> {faq.q}
-                </span>
-                {openIndex === idx ? <ChevronUp className="text-primary" size={18}/> : <ChevronDown className="text-gray-300" size={18}/>}
-              </button>
-              
-              <div className={`overflow-hidden transition-all duration-300 ${openIndex === idx ? 'max-h-96 opacity-100 mb-6' : 'max-h-0 opacity-0'}`}>
-                <div className="p-6 bg-gray-50 border border-gray-100 rounded-lg text-xs md:text-sm text-gray-500 font-semibold leading-relaxed flex gap-3">
-                  <span className="text-secondary/25 font-mono">A.</span> {faq.a}
+      <section className="mt-24">
+        <SectionTitle>{en ? 'Frequently asked questions' : '자주 묻는 질문'}</SectionTitle>
+        <div className="mt-8 border-t border-line">
+          {faqs.map((faq, idx) => {
+            const open = openIndex === idx;
+            return (
+              <div key={faq.q} className="border-b border-line">
+                <h3>
+                  <button
+                    onClick={() => setOpenIndex(open ? null : idx)}
+                    aria-expanded={open}
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left text-[18px] font-bold text-ink transition-colors hover:text-primary"
+                  >
+                    {faq.q}
+                    {open ? <Minus size={20} className="shrink-0 text-primary" /> : <Plus size={20} className="shrink-0 text-muted" />}
+                  </button>
+                </h3>
+                <div className={`grid transition-all duration-300 ${open ? 'grid-rows-[1fr] pb-6 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                  <p className="max-w-2xl overflow-hidden text-[16px] text-body">{faq.a}</p>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
-      </div>
-    </div>
+      </section>
+    </Container>
   );
 });
 
-// --- Privacy Page ---
-export const PrivacyPage: React.FC<{ activeTab: string; onTabChange: (t: string) => void }> = memo(({ activeTab, onTabChange }) => {
+// --- 개인정보처리방침 ---
+export const PrivacyPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }) => {
   const { locale } = useTranslation();
+  const en = locale === 'en';
+  const kr = activeTab !== 'gdpr';
   return (
-    <div className="pt-32 pb-20 max-w-4xl mx-auto px-6 lg:px-12 animate-fade-in-up">
-      <div className="text-center mb-12">
-        <Shield className="text-primary mx-auto mb-4" size={48}/>
-        <h1 className="text-3xl font-extrabold text-secondary tracking-tight">Privacy Policy</h1>
-      </div>
-      
-      {/* Flat pill toggle switch */}
-      <div className="flex justify-center gap-1.5 mb-12 bg-gray-50 p-1 border border-gray-150 rounded-lg w-fit mx-auto shadow-sm">
-        {['kr', 'gdpr'].map(id => (
-          <button 
-            key={id} 
-            onClick={() => onTabChange(id)} 
-            className={`px-6 py-2 text-xs font-bold rounded transition-all uppercase tracking-wider ${activeTab === id ? 'bg-white text-primary shadow-sm border border-gray-100' : 'text-gray-400 hover:text-gray-600'}`}
-          >
-            {id}
-          </button>
-        ))}
-      </div>
-      
-      <div className="p-8 bg-gray-50/50 border border-gray-100 rounded-xl text-xs md:text-sm text-gray-500 leading-relaxed font-semibold shadow-sm">
-        <section>
-          <h3 className="text-lg font-bold text-secondary mb-3 tracking-tight">{activeTab === 'kr' ? '제1조 (개인정보의 처리 목적)' : '1. Purpose of Processing'}</h3>
-          <p>{activeTab === 'kr' 
-            ? '주식회사 허그닉스(이하 \'회사\')는 다음의 목적을 위하여 개인정보를 처리합니다. 고객 문의 응대 및 A/S 처리, 안심 리포트 발송 서비스 제공을 목적으로 합니다.'
-            : 'Hugnics Inc. processes personal data for responding to inquiries, providing after-sales service, and safety report delivery services.'}
-          </p>
-        </section>
-      </div>
-    </div>
+    <Container narrow className="pb-28">
+      <PageHeader
+        title={en ? 'Privacy policy' : '개인정보처리방침'}
+        lead={en ? 'How Hugnics Inc. handles personal information.' : '주식회사 허그닉스가 개인정보를 어떻게 처리하는지 안내합니다.'}
+      />
+      <Tabs
+        label={en ? 'Policy version' : '방침 종류'}
+        active={kr ? 'kr' : 'gdpr'}
+        onChange={onTabChange}
+        items={[
+          { id: 'kr', label: en ? 'Korea' : '국내' },
+          { id: 'gdpr', label: 'GDPR' },
+        ]}
+      />
+      <section key={activeTab} className="tab-fade">
+        <h2 className="text-[20px] font-bold">{kr ? '제1조 (개인정보의 처리 목적)' : '1. Purpose of processing'}</h2>
+        <p className="mt-3 text-[16px] text-body">
+          {kr
+            ? "주식회사 허그닉스(이하 '회사')는 다음의 목적을 위하여 개인정보를 처리합니다. 고객 문의 응대 및 A/S 처리, 안심 리포트 발송 서비스 제공을 목적으로 합니다."
+            : 'Hugnics Inc. processes personal data to respond to inquiries, provide after-sales service and deliver safety reports.'}
+        </p>
+      </section>
+    </Container>
   );
 });
-
-const ArrowRight = ({ size, className, strokeWidth = 2 }: any) => <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>;

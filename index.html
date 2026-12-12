@@ -12,7 +12,7 @@
     </script>
     <title>Hugnics | 허그닉스 - 비접촉 낙상 감지 솔루션</title>
     
-    <!-- SEO & Indexing Mastery -->
+    <!-- 검색과 공유 미리보기 -->
     <link rel="canonical" href="https://www.hugnics.com" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <meta name="description" content="카메라 없이 mmWave 레이더로 부모님의 프라이버시를 지키는 허그닉스 케어 솔루션입니다." />
@@ -24,48 +24,20 @@
     <meta property="og:description" content="카메라 없이 mmWave 레이더로 부모님의 프라이버시를 지키는 허그닉스 케어 솔루션입니다." />
     <meta property="og:url" content="https://www.hugnics.com" />
     <meta property="og:image" content="https://www.hugnics.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="허그닉스 Hugnics" />
     
-    <!-- Fonts & Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: { primary: '#C2410C', secondary: '#0A0A0A' },
-            fontFamily: { sans: ['Inter', '"Noto Sans KR"', 'sans-serif'] },
-            keyframes: {
-              fadeInUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-              fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } }
-            },
-            animation: { 'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards', 'fade-in': 'fadeIn 1s ease-out forwards' }
-          }
-        }
-      }
-    </script>
-    <style>
-      html { scroll-behavior: smooth; }
-      body { 
-        font-family: 'Noto Sans KR', sans-serif; 
-        -webkit-font-smoothing: antialiased; 
-        margin: 0; 
-        background-color: #ffffff;
-        color: #0A0A0A;
-      }
-      ::selection { background: #C2410C; color: white; }
-    </style>
-    <script type="importmap">
-    {
-      "imports": {
-        "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
-      }
-    }
-    </script>
-  <link rel="stylesheet" href="/index.css">
-</head>
-  <body><div id="root"></div><script type="module" src="/index.tsx"></script>
-</body>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/images/radar-bathroom.webp" type="image/webp" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>
