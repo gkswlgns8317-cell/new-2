@@ -36,7 +36,8 @@
 | `components/LanguageContext.tsx` | 언어 전환 (`/en/...` 경로면 영어) |
 | `vercel.json` | 모든 주소를 `index.html`로 넘겨서 `/company` 같은 하위 주소도 바로 열리게 함 |
 | `public/images/` | 사이트에서 쓰는 이미지 (webp로 압축한 것). 새 이미지도 여기에 압축해서 넣기 |
-| `public/` | 파비콘, 공유 미리보기 이미지(`og-image.jpg`), `robots.txt`, `sitemap.xml` |
+| `public/images/logo.svg` | 로고 (원본: HUGNICS 로고 .ai 파일에서 변환). 어두운 배경용은 `logo-white.svg`. HUG는 주황 #EA6826, NICS는 #231F20 |
+| `public/` | 파비콘(`favicon.svg`, `.png`, `.ico`), 공유 미리보기 이미지(`og-image.jpg`), `robots.txt`, `sitemap.xml` |
 
 ### 쓰이지 않는 파일 (수정해도 사이트에 반영 안 됨)
 
@@ -46,7 +47,7 @@
 
 ## 디자인 규칙
 
-- 색은 `index.css`의 `@theme`에 정의된 이름만 사용: `primary`(허그닉스 주황 #C2410C, 로고 색), `primary-dark`, `primary-soft`, `ink`(제목, 어두운 영역), `body`(본문), `muted`(보조 문구), `line`(구분선), `mist`(밝은 회색 배경)
+- 색은 `index.css`의 `@theme`에 정의된 이름만 사용: `primary`(사이트 주황 #C2410C. 로고 주황 #EA6826보다 진함), `primary-dark`, `primary-soft`, `ink`(제목, 어두운 영역), `body`(본문), `muted`(보조 문구), `line`(구분선), `mist`(밝은 회색 배경)
 - 글꼴은 Pretendard 하나만 사용. 제목은 굵게(extrabold), 자간을 좁게
 - 가로 폭은 `Container`로 맞추기 (최대 1200px)
 - 버튼은 `ui.tsx`의 `Button`을 쓰기. 버튼 문구는 누르면 일어나는 일을 그대로 쓰기 (예: "도입 문의하기")

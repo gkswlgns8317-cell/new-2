@@ -69,7 +69,7 @@ export const Navbar: React.FC<{ onOpenContact: () => void; onNavigate: NavigateF
     >
       <Container className="flex h-[72px] items-center justify-between">
         <button onClick={() => go('home')} aria-label={en ? 'Hugnics home' : '허그닉스 홈'} className="-ml-1 p-1">
-          <img src="/images/logo.png" alt="Hugnics" className="h-[26px] w-auto" width={125} height={26} />
+          <img src="/images/logo.svg" alt="HUGNICS" className="h-[21px] w-auto" width={125} height={21} />
         </button>
 
         {/* 데스크톱 메뉴 */}
@@ -356,7 +356,7 @@ export const Footer: React.FC<{ onNavigate: NavigateFn }> = memo(({ onNavigate }
       <Container className="py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <img src="/images/logo.png" alt="Hugnics" className="h-[24px] w-auto" width={115} height={24} loading="lazy" />
+            <img src="/images/logo.svg" alt="HUGNICS" className="h-[20px] w-auto" width={119} height={20} loading="lazy" />
             <p className="mt-5 max-w-sm text-[15px] text-muted">{t.footer.tagline}</p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
