@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Navbar, Hero, Features, HowItWorks, Field, ClosingCta, Footer } from './components/LandingComponents';
+import { Navbar, Hero, Features, HowItWorks, Field, Recognition, ClosingCta, Footer } from './components/LandingComponents';
 import { SolutionPage, ProductPage, CompanyPage, SupportPage, PrivacyPage } from './components/SubPages';
 import { LanguageProvider, useTranslation } from './components/LanguageContext';
 
@@ -44,9 +44,11 @@ const AppContent: React.FC = () => {
 
     const tabNames: Record<string, Record<string, string>> = {
       team: { ko: '팀 소개', en: 'Team' },
+      record: { ko: '특허와 수상', en: 'Patents and Awards' },
       vision: { ko: '비전', en: 'Vision' },
       careers: { ko: '인재 영입', en: 'Careers' },
       radar: { ko: 'mmWave 레이더', en: 'mmWave Radar' },
+      fusion: { ko: '신호 융합', en: 'Signal Fusion' },
       ai: { ko: '온디바이스 AI', en: 'On-device AI' },
       data: { ko: '낙상 위험 예측', en: 'Fall Risk Prediction' },
       hardware: { ko: '센서', en: 'Sensor' },
@@ -108,6 +110,7 @@ const AppContent: React.FC = () => {
           <Features />
           <HowItWorks />
           <Field />
+          <Recognition onNavigate={handleNavigate} />
           <ClosingCta onOpenContact={openB2BContactForm} />
         </>
       );

@@ -2,6 +2,7 @@ import React, { memo, useState } from 'react';
 import { Radio, Cpu, Bell, Activity, Moon, Clock, Smartphone, LayoutDashboard, Check, Plus, Minus, MessageCircle, FileText } from 'lucide-react';
 import { useTranslation } from './LanguageContext';
 import { Container, PageHeader, Tabs, Button } from './ui';
+import { PATENTS, SELECTIONS, AWARDS, RecordList } from './Records';
 
 type TabProps = { activeTab: string; onTabChange: (t: string) => void };
 
@@ -32,7 +33,7 @@ export const SolutionPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }
     <Container className="pb-28">
       <PageHeader
         title={en ? 'Technology' : '기술'}
-        lead={en ? 'Radar senses, on-device AI decides, and guardians are told. Here is what happens inside.' : '레이더가 감지하고, 기기 안의 AI가 판단하고, 보호자에게 알립니다. 그 안에서 일어나는 일을 소개합니다.'}
+        lead={en ? 'Radar and Wi-Fi sense, on-device AI decides, and guardians are told. Here is what happens inside.' : '레이더와 와이파이가 감지하고, 기기 안의 AI가 판단하고, 보호자에게 알립니다. 그 안에서 일어나는 일을 소개합니다.'}
       />
       <Tabs
         label={en ? 'Technology sections' : '기술 항목'}
@@ -40,6 +41,7 @@ export const SolutionPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }
         onChange={onTabChange}
         items={[
           { id: 'radar', label: en ? 'mmWave radar' : 'mmWave 레이더' },
+          { id: 'fusion', label: en ? 'Signal fusion' : '신호 융합' },
           { id: 'ai', label: en ? 'On-device AI' : '온디바이스 AI' },
           { id: 'data', label: en ? 'Fall risk prediction' : '낙상 위험 예측' },
         ]}
@@ -75,6 +77,54 @@ export const SolutionPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }
               </picture>
               <figcaption className="mt-3 text-[13px] text-muted">{en ? 'Illustration of an installation' : '설치 예시 이미지'}</figcaption>
             </figure>
+          </div>
+        )}
+
+        {activeTab === 'fusion' && (
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <SectionTitle>{en ? 'Radar alone was not enough' : '레이더 하나로는 부족했습니다'}</SectionTitle>
+              <Lead>
+                {en
+                  ? 'With radar alone, our detection rate swung between 88% and 98% from test to test. So we started reading the Wi-Fi signals (CSI) already present in the home as well. Wi-Fi picks up activity across the house, and radar looks closely at movement inside the bathroom.'
+                  : '레이더만 썼을 때는 실험할 때마다 검출률이 88%에서 98% 사이를 오갔습니다. 그래서 집 안에 이미 있는 와이파이 신호(CSI)를 함께 읽기로 했습니다. 와이파이는 집 안 전체의 활동을 넓게 잡고, 레이더는 욕실 안의 움직임을 자세히 봅니다.'}
+              </Lead>
+              <CheckList
+                items={en
+                  ? ['Results held steady with running shower water, steam and a shower curtain', 'Wi-Fi is read only as changes in radio waves. No image or sound is captured', 'Both signals are combined and judged inside the device']
+                  : ['샤워 물줄기, 수증기, 샤워커튼이 있어도 평소와 비슷한 결과가 나왔습니다', '와이파이도 전파의 변화만 읽습니다. 영상이나 소리는 남지 않습니다', '두 신호를 합치는 판단은 기기 안에서 이루어집니다']}
+              />
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl bg-mist p-6">
+                  <p className="text-[14px] font-semibold text-muted">{en ? 'Radar only' : '레이더만'}</p>
+                  <p className="mt-2 text-[2.5rem] font-extrabold leading-none text-ink" style={{ letterSpacing: '-0.04em' }}>88~98%</p>
+                  <p className="mt-3 text-[14.5px] text-muted">{en ? 'Changed from test to test' : '실험마다 결과가 달라졌습니다'}</p>
+                </div>
+                <div className="rounded-2xl bg-ink p-6 text-white">
+                  <p className="text-[14px] font-semibold text-white/60">{en ? 'Radar + Wi-Fi' : '레이더 + 와이파이'}</p>
+                  <p className="mt-2 text-[2.5rem] font-extrabold leading-none text-white" style={{ letterSpacing: '-0.04em' }}>99%</p>
+                  <p className="mt-3 text-[14.5px] text-white/70">{en ? '397 of 400 reenacted falls caught' : '재현 낙상 400번 중 397번 검출'}</p>
+                </div>
+              </div>
+              <p className="mt-3 text-[13px] text-muted">
+                {en
+                  ? 'Our own lab test, October 2026. Falls used for testing were not used in training.'
+                  : '2026년 10월 실험실 환경 자체 실측. 시험에 쓴 낙상은 학습에 쓰지 않았습니다.'}
+              </p>
+
+              <div className="mt-8 rounded-2xl bg-primary-soft p-6">
+                <p className="text-[14px] font-semibold text-primary">{en ? 'Patent pending' : '특허 출원'}</p>
+                <h3 className="mt-2 text-[17px] font-bold">
+                  {en
+                    ? 'Contactless fall detection system and method based on feature fusion of mmWave radar and WiFi CSI'
+                    : '밀리미터파 레이더 및 WiFi CSI의 특징 융합 기반 비접촉 낙상 감지 시스템 및 방법'}
+                </h3>
+                <p className="mt-2 text-[14.5px] text-body">{en ? 'Korean application no. 10-2026-0224877, filed 11 Nov 2026' : '출원번호 10-2026-0224877, 2026년 11월 11일 출원'}</p>
+              </div>
+            </div>
           </div>
         )}
 
@@ -169,7 +219,9 @@ export const ProductPage: React.FC<TabProps> = memo(({ activeTab, onTabChange })
     { label: en ? 'Installation' : '설치 방식', val: en ? 'Plugs straight into a 220V outlet' : '220V 콘센트에 바로 꽂기' },
     { label: en ? 'Power' : '전원', val: en ? '220V AC (5V DC adapter planned)' : '220V AC (5V DC 어댑터 지원 예정)' },
     { label: en ? 'Connectivity' : '통신 규격', val: en ? 'Under selection' : '선정 중' },
-    { label: en ? 'Water resistance' : '방수 등급', val: en ? 'IP66 (in development)' : 'IP66 (개발 중)' },
+    { label: en ? 'Sensing' : '감지 방식', val: en ? '60GHz mmWave radar + Wi-Fi CSI' : '60GHz mmWave 레이더 + 와이파이 CSI' },
+    { label: en ? 'Alerts' : '알림', val: en ? 'KakaoTalk, within 5 seconds' : '카카오톡, 5초 안에' },
+    { label: en ? 'Water resistance' : '방수 등급', val: en ? 'IPX5 target (certification planned Q2 2027)' : 'IPX5 목표 (2027년 2분기 인증 예정)' },
   ];
   return (
     <Container className="pb-28">
@@ -202,8 +254,8 @@ export const ProductPage: React.FC<TabProps> = memo(({ activeTab, onTabChange })
               ))}
             </div>
             <div className="lg:col-span-5">
-              <p className="text-[14px] font-semibold text-primary">{en ? 'Model HUG-S100' : '모델 HUG-S100'}</p>
-              <SectionTitle>Hugnics Care Sensor</SectionTitle>
+              <p className="text-[14px] font-semibold text-primary">{en ? 'Bathroom fall sensor' : '욕실 낙상 감지 센서'}</p>
+              <SectionTitle>{en ? 'HUGHUG' : '허그허그 HUGHUG'}</SectionTitle>
               <dl className="mt-8 divide-y divide-line border-y border-line">
                 {specs.map((s) => (
                   <div key={s.label} className="flex items-baseline justify-between gap-6 py-4">
@@ -288,6 +340,7 @@ export const CompanyPage: React.FC<TabProps> = memo(({ activeTab, onTabChange })
         onChange={onTabChange}
         items={[
           { id: 'team', label: en ? 'Team' : '팀' },
+          { id: 'record', label: en ? 'Patents and awards' : '특허와 수상' },
           { id: 'vision', label: en ? 'Vision' : '비전' },
           { id: 'careers', label: en ? 'Careers' : '채용' },
         ]}
@@ -304,6 +357,32 @@ export const CompanyPage: React.FC<TabProps> = memo(({ activeTab, onTabChange })
                 {m.desc && <p className="mt-5 text-[16px] text-body">{m.desc}</p>}
               </article>
             ))}
+          </div>
+        )}
+
+        {activeTab === 'record' && (
+          <div className="space-y-20">
+            <section>
+              <SectionTitle>{en ? 'Patents' : '특허'}</SectionTitle>
+              <ul className="mt-8 border-t border-line">
+                {PATENTS.map((p) => (
+                  <li key={p.no} className="border-b border-line py-6">
+                    <p className="text-[14px] font-semibold text-primary">{en ? 'Patent pending' : '특허 출원'}</p>
+                    <h3 className="mt-1 text-[18px] font-bold leading-snug">{en ? p.title.en : p.title.ko}</h3>
+                    <p className="mt-1 text-[14.5px] text-muted">{en ? `Application no. ${p.no}` : `출원번호 ${p.no}`}, {en ? p.date.en : p.date.ko}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[14px] text-muted">{en ? 'One more patent and one design are also pending.' : '이 밖에 특허 1건과 디자인 1건을 출원했습니다.'}</p>
+            </section>
+            <section>
+              <SectionTitle>{en ? 'Selected programs' : '선정'}</SectionTitle>
+              <div className="mt-8"><RecordList items={SELECTIONS} en={en} /></div>
+            </section>
+            <section>
+              <SectionTitle>{en ? 'Awards' : '수상'}</SectionTitle>
+              <div className="mt-8"><RecordList items={AWARDS} en={en} /></div>
+            </section>
           </div>
         )}
 
@@ -356,8 +435,8 @@ export const SupportPage: React.FC<TabProps & { onOpenContact: () => void }> = m
     {
       q: en ? 'Is there really no camera?' : '카메라가 정말 없나요?',
       a: en
-        ? 'Yes. Hugnics sensors use radio waves (radar), not an optical camera, so they cannot take or record video.'
-        : '네. 허그닉스 센서는 광학 카메라가 아닌 전파(레이더)를 사용합니다. 그래서 영상 촬영이나 녹화 자체가 불가능합니다.',
+        ? 'Yes. HUGHUG reads radar and Wi-Fi signals, not light, so it cannot take or record video.'
+        : '네. 허그허그는 빛이 아닌 레이더와 와이파이 전파를 읽습니다. 그래서 영상 촬영이나 녹화 자체가 불가능합니다.',
     },
     {
       q: en ? 'Does it detect pets?' : '반려동물도 감지하나요?',
@@ -398,7 +477,7 @@ export const SupportPage: React.FC<TabProps & { onOpenContact: () => void }> = m
         <div className="flex flex-col rounded-[24px] bg-mist p-8 md:p-10">
           <FileText size={28} strokeWidth={1.75} className="text-ink" aria-hidden />
           <h2 className="mt-6 text-[24px] font-extrabold">{en ? 'User manual' : '사용자 매뉴얼'}</h2>
-          <p className="mt-2 text-[16px] text-body">{en ? 'The installation and app setup guide is being prepared.' : 'HUG-S100 설치와 앱 연동 매뉴얼을 준비하고 있습니다.'}</p>
+          <p className="mt-2 text-[16px] text-body">{en ? 'The HUGHUG installation and app setup guide is being prepared.' : '허그허그 설치와 앱 연동 매뉴얼을 준비하고 있습니다.'}</p>
           <p className="mt-8 text-[15px] font-semibold text-muted">{en ? 'Coming soon' : '준비 중'}</p>
         </div>
       </div>

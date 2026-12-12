@@ -5,8 +5,8 @@
 @theme {
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 
-  --color-primary: #c2410c;      /* 허그닉스 주황 (로고 색) */
-  --color-primary-dark: #9a3412; /* 버튼 hover */
+  --color-primary: #dc5a1e;      /* 사이트 주황. 로고 주황 #EA6826보다 조금 진하게 해서 흰 글씨가 읽히도록 함 */
+  --color-primary-dark: #c2410c; /* 버튼 hover */
   --color-primary-soft: #fff4ed; /* 주황 배경 강조 */
   --color-ink: #1c1917;          /* 본문 제목, 어두운 섹션 */
   --color-secondary: #1c1917;    /* 예전 코드 호환용 */

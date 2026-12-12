@@ -2,6 +2,7 @@ import React, { useState, useEffect, memo } from 'react';
 import { Menu, X, ChevronDown, EyeOff, ScanLine, Droplets, Bell } from 'lucide-react';
 import { useTranslation } from './LanguageContext';
 import { Container, Button } from './ui';
+import { SELECTIONS, AWARDS, OrgLogo } from './Records';
 
 type NavigateFn = (page: string, tab?: string) => void;
 
@@ -29,6 +30,7 @@ export const Navbar: React.FC<{ onOpenContact: () => void; onNavigate: NavigateF
     {
       name: t.nav.solution, id: 'solution', items: [
         { name: en ? 'mmWave radar' : 'mmWave 레이더', id: 'radar' },
+        { name: en ? 'Signal fusion' : '신호 융합', id: 'fusion' },
         { name: en ? 'On-device AI' : '온디바이스 AI', id: 'ai' },
         { name: en ? 'Fall risk prediction' : '낙상 위험 예측', id: 'data' },
       ],
@@ -42,6 +44,7 @@ export const Navbar: React.FC<{ onOpenContact: () => void; onNavigate: NavigateF
     {
       name: t.nav.company, id: 'company', items: [
         { name: en ? 'Team' : '팀', id: 'team' },
+        { name: en ? 'Patents and awards' : '특허와 수상', id: 'record' },
         { name: en ? 'Vision' : '비전', id: 'vision' },
         { name: en ? 'Careers' : '채용', id: 'careers' },
       ],
@@ -306,6 +309,35 @@ export const Field = memo(() => {
   );
 });
 
+// --- 선정과 수상 ---
+export const Recognition: React.FC<{ onNavigate: NavigateFn }> = memo(({ onNavigate }) => {
+  const { locale } = useTranslation();
+  const en = locale === 'en';
+  const items = [...AWARDS, ...SELECTIONS];
+  if (!items.length) return null;
+  return (
+    <section className="border-t border-line py-24 md:py-28">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="text-[2rem] font-extrabold md:text-[2.5rem]" style={{ letterSpacing: '-0.035em' }}>
+            {en ? 'Awards and programs' : '수상과 선정'}
+          </h2>
+          <Button onClick={() => onNavigate('company', 'record')} variant="ghost">{en ? 'See all records' : '전체 기록 보기'}</Button>
+        </div>
+        <ul className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
+          {items.map((r) => (
+            <li key={r.title.ko}>
+              <OrgLogo item={r} en={en} />
+              <p className="mt-3 text-[15px] font-bold leading-snug text-ink">{en ? r.title.en : r.title.ko}</p>
+              <p className="mt-1 text-[14px] text-primary">{en ? r.result.en : r.result.ko}</p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+});
+
 // --- 마지막 문의 영역 ---
 export const ClosingCta: React.FC<{ onOpenContact: () => void }> = memo(({ onOpenContact }) => {
   const { t } = useTranslation();
@@ -334,6 +366,7 @@ export const Footer: React.FC<{ onNavigate: NavigateFn }> = memo(({ onNavigate }
     {
       title: t.nav.company, links: [
         { label: en ? 'Team' : '팀', go: () => onNavigate('company', 'team') },
+        { label: en ? 'Patents and awards' : '특허와 수상', go: () => onNavigate('company', 'record') },
         { label: en ? 'Vision' : '비전', go: () => onNavigate('company', 'vision') },
         { label: en ? 'Careers' : '채용', go: () => onNavigate('company', 'careers') },
       ],
@@ -381,7 +414,7 @@ export const Footer: React.FC<{ onNavigate: NavigateFn }> = memo(({ onNavigate }
             <p>
               {en
                 ? 'Room 227, Industry-Academic Cooperation Bldg, 32 Dongguk-ro, Ilsandong-gu, Goyang-si, Gyeonggi-do, Korea'
-                : '경기도 고양시 일산동구 동국로 32, 동국대학교 산학협력관 227호'}
+                : '경기도 고양시 일산동구 동국로 32, 227호 (식사동, 산학협력관)'}
             </p>
             <p className="mt-3">© 2026 Hugnics Inc.</p>
           </div>
@@ -392,7 +425,7 @@ export const Footer: React.FC<{ onNavigate: NavigateFn }> = memo(({ onNavigate }
               <span className="mx-2 text-line">|</span>
               <a href="mailto:contact@hugnics.com" className="hover:text-ink">contact@hugnics.com</a>
             </p>
-            <p>{en ? 'Business registration no. to be registered' : '사업자등록번호 등록 예정'}</p>
+            <p>{en ? 'Business registration no. 411-88-04126' : '사업자등록번호 411-88-04126'}</p>
           </div>
         </div>
       </Container>

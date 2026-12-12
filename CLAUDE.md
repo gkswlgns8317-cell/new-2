@@ -1,6 +1,6 @@
 # 허그닉스 공식 홈페이지 (hugnics.com)
 
-주식회사 허그닉스(HUGNICS)의 공식 웹사이트. 제품은 mmWave 레이더 기반 비접촉 낙상감지 기기 HUGHUG.
+주식회사 허그닉스(HUGNICS)의 공식 웹사이트. 제품은 mmWave 레이더와 와이파이 CSI를 함께 쓰는 비접촉 욕실 낙상감지 기기 허그허그(HUGHUG). 예전 이름 HUG-S100, Hugnics Care Sensor는 쓰지 않기.
 
 ## 배포 구조 (중요)
 
@@ -17,7 +17,8 @@
 - 문구를 바꿀 때는 한국어와 영어 둘 다 맞춰서 수정
 - 사용자가 따로 말하지 않으면 바꾼 내용을 커밋 메시지에 한국어로 짧게 적기
 - 회사 정보(대표, 연락처, 사업자등록번호, 주소)나 성능 수치(검출률, 정확도 등)는 사용자가 알려준 값만 쓰고 임의로 만들지 않기
-- 현재 공식 수치: 낙상 검출률 99% (2026-12 기준, 실험실 환경)
+- 현재 공식 수치: 낙상 검출률 99% (학습에 쓰지 않은 재현 낙상 400번 중 397번, 2026-10 실험실 환경 자체 실측). 레이더만 썼을 때는 88~98%
+- 사업자등록번호 411-88-04126, 특허 출원 10-2026-0224877 (2026-11-11, 밀리미터파 레이더 및 WiFi CSI의 특징 융합 기반 비접촉 낙상 감지 시스템 및 방법)
 - 사이트 문구는 AI가 쓴 티가 나지 않는 자연스러운 문장으로 쓰기
 
 ## 실제로 쓰이는 파일
@@ -32,6 +33,7 @@
 | `components/ui.tsx` | 공통 부품: `Container`(가로 폭), `Button`, `PageHeader`(하위 페이지 제목), `Tabs` |
 | `components/LandingComponents.tsx` | 메인 화면: `Navbar`, `Hero`, `Features`, `HowItWorks`, `Field`, `ClosingCta`, `Footer`(대표, 연락처, 사업자등록번호) |
 | `components/SubPages.tsx` | 하위 페이지: `SolutionPage`, `ProductPage`, `CompanyPage`, `SupportPage`, `PrivacyPage` |
+| `components/Records.tsx` | 특허, 선정, 수상 목록 (메인 화면 "수상과 선정"과 회사 페이지 "특허와 수상" 탭이 같이 씀). 기관 로고는 `public/images/orgs/` |
 | `components/Translations.ts` | 메뉴와 메인 화면의 한국어/영어 문구 (`ko`, `en`). 하위 페이지 문구는 `SubPages.tsx` 안에 `en ? '영어' : '한국어'` 형태로 있음 |
 | `components/LanguageContext.tsx` | 언어 전환 (`/en/...` 경로면 영어) |
 | `vercel.json` | 모든 주소를 `index.html`로 넘겨서 `/company` 같은 하위 주소도 바로 열리게 함 |
@@ -47,7 +49,7 @@
 
 ## 디자인 규칙
 
-- 색은 `index.css`의 `@theme`에 정의된 이름만 사용: `primary`(사이트 주황 #C2410C. 로고 주황 #EA6826보다 진함), `primary-dark`, `primary-soft`, `ink`(제목, 어두운 영역), `body`(본문), `muted`(보조 문구), `line`(구분선), `mist`(밝은 회색 배경)
+- 색은 `index.css`의 `@theme`에 정의된 이름만 사용: `primary`(사이트 주황 #DC5A1E. 로고 주황 #EA6826보다 조금 진해서 흰 글씨가 읽힘), `primary-dark`, `primary-soft`, `ink`(제목, 어두운 영역), `body`(본문), `muted`(보조 문구), `line`(구분선), `mist`(밝은 회색 배경)
 - 글꼴은 Pretendard 하나만 사용. 제목은 굵게(extrabold), 자간을 좁게
 - 가로 폭은 `Container`로 맞추기 (최대 1200px)
 - 버튼은 `ui.tsx`의 `Button`을 쓰기. 버튼 문구는 누르면 일어나는 일을 그대로 쓰기 (예: "도입 문의하기")
@@ -59,6 +61,7 @@
 ## 페이지 경로
 
 - `/` 홈, `/solution`, `/product`, `/company`, `/support`, `/privacy`
+- 기술 탭: radar, fusion(신호 융합), ai, data / 회사 탭: team, record(특허와 수상), vision, careers
 - 하위 탭은 `/solution/radar`처럼 두 번째 경로로 표현
 - 영어는 앞에 `/en` (예: `/en/product`)
 - 탭 제목은 `App.tsx`의 `titleMap`에서 관리
