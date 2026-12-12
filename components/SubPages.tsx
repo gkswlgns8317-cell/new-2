@@ -243,21 +243,37 @@ export const ProductPage: React.FC<TabProps> = memo(({ activeTab, onTabChange })
 export const CompanyPage: React.FC<TabProps> = memo(({ activeTab, onTabChange }) => {
   const { locale, t } = useTranslation();
   const en = locale === 'en';
+  // 팀 구성: 2026-12 IR 자료 기준. desc를 빈 칸('')으로 두면 소개 문장 없이 표시
   const team = [
     {
-      name: en ? 'Jihun Han' : '한지훈', role: 'CEO',
-      specialty: en ? 'Semiconductors and embedded systems' : '반도체 전공, 임베디드 시스템',
+      name: en ? 'Jihun Han' : '한지훈',
+      role: en ? 'CEO, Hardware' : '대표, 하드웨어',
+      specialty: en ? 'Dongguk University, Semiconductors' : '동국대 반도체',
       desc: en ? 'Leads the radar hardware architecture, drawing on a background in semiconductors and systems.' : '반도체와 시스템 설계 전문성을 바탕으로 허그닉스의 레이더 아키텍처를 총괄합니다.',
     },
     {
-      name: en ? 'Sungho Park' : '박성호', role: 'CTO',
-      specialty: en ? 'AI algorithms and mathematics' : 'AI 알고리즘, 수학',
+      name: en ? 'Sungho Park' : '박성호',
+      role: en ? 'CTO, Fall Detection AI' : 'CTO, 판정 AI',
+      specialty: en ? 'Sogang University, Mathematics' : '서강대 수학',
       desc: en ? 'Builds the deep learning models that read radar signals, grounded in mathematical modeling.' : '수학적 모델링을 바탕으로 레이더 신호를 정밀하게 분석하는 딥러닝 알고리즘을 개발합니다.',
     },
     {
-      name: en ? 'Gibo Jung' : '정기보', role: 'CISO',
-      specialty: en ? 'Healthcare data protection' : '헬스케어 개인정보보호',
-      desc: en ? 'Protects and manages sensitive biometric data as a security specialist.' : '데이터 보안 전문가로서 사용자의 민감한 생체 정보를 보호하고 관리합니다.',
+      name: en ? 'Jeongmin Cho' : '조정민',
+      role: en ? 'Firmware' : '펌웨어',
+      specialty: en ? 'Inha University, Electronic Engineering' : '인하대 전자공학',
+      desc: en ? 'Writes the firmware that keeps the radar sensor running reliably inside the device.' : '레이더 센서가 기기 안에서 안정적으로 돌아가도록 펌웨어를 개발합니다.',
+    },
+    {
+      name: en ? 'Yubin Park' : '박유빈',
+      role: en ? 'Care Field Operations' : '요양 현장',
+      specialty: en ? 'UNIST, Biomedical Engineering' : 'UNIST 바이오메디컬',
+      desc: en ? 'Listens to caregivers in the field and brings what they need into how the product is built.' : '요양 현장의 목소리를 듣고, 돌봄 인력이 실제로 쓰기 편한 제품이 되도록 현장과 개발을 잇습니다.',
+    },
+    {
+      name: en ? 'Youngbin Pyo' : '표영빈',
+      role: en ? 'Risk Prediction AI' : '위험 예측 AI',
+      specialty: en ? 'Seoul National University, Integrated M.S./Ph.D.' : '서울대 석박사 통합과정',
+      desc: en ? 'Researches AI that picks up early signs of fall risk in the movement data the radar collects.' : '레이더가 쌓은 움직임 데이터에서 낙상 위험 신호를 미리 찾아내는 예측 AI를 연구합니다.',
     },
   ];
   return (
@@ -281,11 +297,11 @@ export const CompanyPage: React.FC<TabProps> = memo(({ activeTab, onTabChange })
         {activeTab === 'team' && (
           <div className="grid gap-x-8 gap-y-12 md:grid-cols-3">
             {team.map((m) => (
-              <article key={m.role} className="border-t-2 border-ink pt-6">
+              <article key={m.name} className="border-t-2 border-ink pt-6">
                 <p className="text-[14px] font-semibold text-primary">{m.role}</p>
                 <h3 className="mt-2 text-[24px] font-extrabold">{m.name}</h3>
                 <p className="mt-1 text-[15px] text-muted">{m.specialty}</p>
-                <p className="mt-5 text-[16px] text-body">{m.desc}</p>
+                {m.desc && <p className="mt-5 text-[16px] text-body">{m.desc}</p>}
               </article>
             ))}
           </div>
